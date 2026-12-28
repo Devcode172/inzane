@@ -1,0 +1,315 @@
+.sd-hero {
+  padding-block: clamp(3.5rem, 6vw, 5.25rem);
+  background: radial-gradient(
+    ellipse 80% 55% at 50% 0%,
+    rgba(251, 32, 0, 0.06) 0%,
+    var(--color-bg) 72%
+  );
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sd-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .sd-hero-grid {
+    grid-template-columns: 1.2fr 0.85fr;
+    gap: 3.5rem;
+  }
+}
+
+.sd-service-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 1.25rem;
+}
+
+.sd-hero-title {
+  font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  color: var(--color-dark);
+}
+
+.sd-hero-sub {
+  margin-top: 1.25rem;
+  font-size: 1.04rem;
+  color: var(--color-body);
+  line-height: 1.65;
+  max-width: 56ch;
+}
+
+.sd-hero-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Right Obsidian Outcome Card */
+.sd-outcome-card {
+  background:
+    radial-gradient(ellipse 85% 65% at 100% 0%, rgba(251, 32, 0, 0.2) 0%, rgba(18, 20, 23, 0) 65%),
+    #121417;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  color: #ffffff;
+  box-shadow: 0 24px 56px rgba(18, 20, 23, 0.16);
+}
+
+.sd-outcome-card__label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1.15rem;
+}
+
+.sd-outcome-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sd-outcome-metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.sd-outcome-metric strong {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--color-accent-bright);
+  line-height: 1;
+}
+
+.sd-outcome-metric span {
+  font-size: 0.84375rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.84);
+  text-align: right;
+}
+
+.sd-outcome-tags {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sd-outcome-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+/* Scope & Deliverables Split */
+.sd-scope {
+  background-color: var(--color-bg);
+}
+
+.sd-scope-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .sd-scope-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+.sd-box {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
+.sd-box--accent {
+  border-top: 3px solid var(--color-accent);
+}
+
+.sd-box__title {
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+  color: var(--color-dark);
+  margin-bottom: 1.25rem;
+}
+
+.sd-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.sd-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.96875rem;
+  color: var(--color-ink);
+  line-height: 1.5;
+}
+
+.sd-list svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* 4-Step Execution Timeline */
+.sd-process {
+  background-color: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+}
+
+.sd-process-grid {
+  margin-top: 2.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.125rem;
+}
+
+@media (min-width: 640px) {
+  .sd-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .sd-process-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sd-step-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.sd-step-card:hover {
+  border-color: rgba(251, 32, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.sd-step-card__num {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  margin-bottom: 0.55rem;
+}
+
+.sd-step-card h3 {
+  font-size: 1.09375rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 0.55rem;
+}
+
+.sd-step-card p {
+  font-size: 0.8875rem;
+  color: var(--color-body);
+  line-height: 1.6;
+}
+
+/* Other Services Grid */
+.sd-other {
+  background-color: var(--color-bg);
+}
+
+.sd-other-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .sd-other-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .sd-other-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sd-other-card {
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  background-color: var(--color-surface);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: border-color 0.2s, transform 0.2s, background-color 0.2s;
+}
+
+.sd-other-card:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-bg);
+  transform: translateY(-2px);
+}
+
+.sd-other-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sd-other-card__title {
+  font-family: var(--font-display);
+  font-size: 1.03125rem;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.sd-other-card__desc {
+  font-size: 0.84375rem;
+  color: var(--color-body);
+  line-height: 1.5;
+}

@@ -43,7 +43,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
             <span>Portfolio</span>
           </nav>
 
-          <span className="eyebrow">PORTFOLIO &amp; RESULTS</span>
           <h1 className="page-hero__title">
             Selected Work Across Web, Paid Ads &amp; Automation
           </h1>

@@ -1,14 +1,34 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronRight,
+  Code2,
+  Film,
+  Megaphone,
+  Palette,
+  Search,
+  Workflow,
+} from 'lucide-react';
 import { SERVICES, ServiceItem } from '../data/agencyData';
 import { DarkBanner } from '../components/DarkBanner';
 import './Pages.css';
+import './ServiceDetailPage.css';
 
 interface ServiceDetailPageProps {
   service: ServiceItem;
   onNavigateRoute: (path: string) => void;
   onOpenProposal: (topic?: string) => void;
 }
+
+const iconMap: Record<ServiceItem['iconKey'], React.ReactNode> = {
+  web: <Code2 size={18} color="#fb2000" />,
+  meta: <Megaphone size={18} color="#fb2000" />,
+  google: <Search size={18} color="#fb2000" />,
+  ghl: <Workflow size={18} color="#fb2000" />,
+  video: <Film size={18} color="#fb2000" />,
+  design: <Palette size={18} color="#fb2000" />,
+};
 
 export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
   service,
@@ -19,102 +39,131 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
 
   return (
     <div>
-      <section className="page-hero">
-        <div className="container">
-          <nav className="page-hero__crumb" aria-label="Breadcrumb">
-            <button type="button" onClick={() => onNavigateRoute('/')}>
-              Home
-            </button>
-            <ChevronRight size={14} />
-            <button type="button" onClick={() => onNavigateRoute('/services')}>
-              Services
-            </button>
-            <ChevronRight size={14} />
-            <span>{service.shortTitle}</span>
-          </nav>
+      <section className="sd-hero">
+        <div className="container sd-hero-grid">
+          <div>
+            <nav className="page-hero__crumb" aria-label="Breadcrumb">
+              <button type="button" onClick={() => onNavigateRoute('/')}>
+                Home
+              </button>
+              <ChevronRight size={14} />
+              <button type="button" onClick={() => onNavigateRoute('/services')}>
+                Services
+              </button>
+              <ChevronRight size={14} />
+              <span>{service.shortTitle}</span>
+            </nav>
 
-          <span className="eyebrow">{service.tags.join(' • ')}</span>
-          <h1 className="page-hero__title">{service.heroHeadline}</h1>
-          <p className="page-hero__sub">{service.heroSub}</p>
+            <h1 className="sd-hero-title">{service.heroHeadline}</h1>
+            <p className="sd-hero-sub">{service.heroSub}</p>
 
-          <div className="page-hero__actions">
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={() => onOpenProposal(service.title)}
-            >
-              Start Your {service.shortTitle} Project
-            </button>
-            <button
-              type="button"
-              className="btn-outline"
-              onClick={() => onNavigateRoute('/portfolio')}
-            >
-              View Case Studies
-            </button>
+            <div className="sd-hero-actions">
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => onOpenProposal(service.title)}
+              >
+                <span>Start Your {service.shortTitle} Project</span>
+                <ArrowRight size={17} />
+              </button>
+              <button
+                type="button"
+                className="btn-outline"
+                onClick={() => onNavigateRoute('/portfolio')}
+              >
+                View Client Work
+              </button>
+            </div>
           </div>
 
-          <div className="service-metrics-grid">
-            {service.metrics.map((m) => (
-              <div key={m.label} className="service-metric-card">
-                <strong>{m.value}</strong>
-                <span>{m.label}</span>
-              </div>
-            ))}
-          </div>
+          <aside className="sd-outcome-card" aria-label="Service benchmarks">
+            <span className="sd-outcome-card__label">BENCHMARKS WE AIM FOR</span>
+            <div className="sd-outcome-metrics">
+              {service.metrics.map((m) => (
+                <div key={m.label} className="sd-outcome-metric">
+                  <strong>{m.value}</strong>
+                  <span>{m.label}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="sd-outcome-tags">
+              {service.tags.map((tag) => (
+                <span key={tag} className="sd-outcome-tag">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </aside>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container service-split">
-          <div className="deliverables-box">
-            <span className="eyebrow">WHAT YOU GET</span>
-            <h2 className="section-heading" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)' }}>
-              Core Deliverables
-            </h2>
-            <ul className="deliverables-list">
+      <section className="section sd-scope">
+        <div className="container sd-scope-grid">
+          <div className="sd-box sd-box--accent">
+            <h2 className="sd-box__title">What You Get</h2>
+            <ul className="sd-list">
               {service.deliverables.map((item) => (
                 <li key={item}>
-                  <CheckCircle2 size={19} color="#fb2000" />
+                  <CheckCircle2 size={18} color="#fb2000" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div>
-            <span className="eyebrow">HOW WE EXECUTE</span>
-            <h2 className="section-heading" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)' }}>
-              Our 4-Step Execution Framework
-            </h2>
-            <div className="process-grid">
-              {service.process.map((p) => (
-                <div key={p.step} className="process-card">
-                  <h4>{p.step}</h4>
-                  <p>{p.detail}</p>
-                </div>
+          <div className="sd-box">
+            <h2 className="sd-box__title">Why It Works</h2>
+            <ul className="sd-list">
+              {service.highlights.map((item) => (
+                <li key={item}>
+                  <CheckCircle2 size={18} color="#fb2000" />
+                  <span>{item}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="section" style={{ backgroundColor: 'var(--color-surface)', borderTop: '1px solid var(--color-border)' }}>
+      <section className="section sd-process">
         <div className="container">
-          <span className="eyebrow">EXPLORE MORE CAPABILITIES</span>
-          <h2 className="section-heading" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)' }}>
-            Other Services by Inzane Marketing
+          <h2 className="section-heading">How We Execute</h2>
+          <div className="sd-process-grid">
+            {service.process.map((p) => {
+              const [num, ...rest] = p.step.split('. ');
+              const stepTitle = rest.join('. ');
+              return (
+                <article key={p.step} className="sd-step-card">
+                  <span className="sd-step-card__num">STEP {num}</span>
+                  <h3>{stepTitle}</h3>
+                  <p>{p.detail}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section sd-other">
+        <div className="container">
+          <h2 className="section-heading" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.25rem)' }}>
+            Explore Other Services
           </h2>
-          <div className="other-services-grid">
+          <div className="sd-other-grid">
             {otherServices.map((other) => (
               <button
                 key={other.id}
                 type="button"
-                className="other-service-pill"
+                className="sd-other-card"
                 onClick={() => onNavigateRoute(`/services/${other.slug}`)}
               >
-                <span>{other.title}</span>
-                <ArrowRight size={17} />
+                <div className="sd-other-card__top">
+                  {iconMap[other.iconKey]}
+                  <ArrowRight size={16} color="#fb2000" />
+                </div>
+                <span className="sd-other-card__title">{other.title}</span>
+                <span className="sd-other-card__desc">{other.description}</span>
               </button>
             ))}
           </div>

@@ -34,11 +34,6 @@ export const WhoWeAre: React.FC<WhoWeAreProps> = ({ onNavigateRoute }) => {
     <section id="who-we-are" className="section who-section">
       <div className="container who-grid">
         <div className="who-copy">
-          <div className="who-badge">
-            <span className="who-badge__dot" />
-            <span>WHO WE ARE</span>
-          </div>
-
           <h2 className="who-title">
             Your Full-Stack Growth Partner,{' '}
             <span className="who-title__accent">Not Just Another Agency</span>

@@ -64,10 +64,6 @@ export const TechMarquee: React.FC = () => {
       <div className="container">
         <div className="tools-header">
           <div>
-            <div className="tools-badge">
-              <span className="tools-badge__dot" />
-              <span>OUR TOOLS</span>
-            </div>
             <h2 className="tools-heading">
               The Modern Stack Powering{' '}
               <span className="tools-heading__accent">Every Growth Campaign</span>

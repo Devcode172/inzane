@@ -112,7 +112,6 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="mega-dropdown">
                 <div className="mega-dropdown__panel">
                   <div className="mega-spotlight">
-                    <span className="mega-spotlight__eyebrow">CAPABILITIES</span>
                     <h3 className="mega-spotlight__title">Full-Stack Growth</h3>
                     <p className="mega-spotlight__desc">
                       Web engineering, paid ads, GoHighLevel CRM, and creative working as one system.

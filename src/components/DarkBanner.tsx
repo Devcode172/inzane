@@ -11,7 +11,6 @@ export const DarkBanner: React.FC<DarkBannerProps> = ({ onOpenProposal }) => {
       <div className="container">
         <div className="dark-banner ribbed-dark-scarlet">
           <div className="dark-banner__content">
-            <span className="dark-banner__eyebrow">READY TO SCALE?</span>
             <h2 className="dark-banner__title">
               Increase Sales Without Wasting Ad Spend
             </h2>

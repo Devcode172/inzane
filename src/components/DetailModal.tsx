@@ -37,7 +37,6 @@ export const DetailModal: React.FC<DetailModalProps> = ({
 
         {service && (
           <div className="modal-content">
-            <span className="eyebrow">SERVICE BREAKDOWN</span>
             <h3 className="modal-title">{service.title}</h3>
             <p className="modal-desc">{service.description}</p>
 
@@ -65,7 +64,6 @@ export const DetailModal: React.FC<DetailModalProps> = ({
 
         {caseStudy && (
           <div className="modal-content">
-            <span className="eyebrow">{caseStudy.industry} • CASE STUDY</span>
             <h3 className="modal-title">{caseStudy.title}</h3>
             <p className="modal-tags">{caseStudy.tags.join(' / ')}</p>
 

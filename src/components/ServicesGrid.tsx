@@ -53,9 +53,6 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
 
           {/* Right Detail Panel */}
           <div className="service-panel" role="tabpanel">
-            <span className="service-panel__eyebrow">
-              {activeService.tags.join(' • ')}
-            </span>
             <h3 className="service-panel__title">{activeService.title}</h3>
 
             <hr className="service-panel__divider" />

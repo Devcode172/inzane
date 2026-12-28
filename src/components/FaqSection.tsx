@@ -14,7 +14,6 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenProposal }) => {
     <section id="faq" className="section faq-section">
       <div className="container faq-layout">
         <div className="faq-sidebar">
-          <span className="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
           <h2 className="faq-heading">Clear Answers Before We Start</h2>
           <p className="faq-sub">
             Everything you need to know about our timelines, ad tracking, GoHighLevel setup, and

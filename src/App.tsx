@@ -19,6 +19,8 @@ import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { AboutPage } from './pages/AboutPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { ContactPage } from './pages/ContactPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { TermsPage } from './pages/TermsPage';
 
 const normalizePath = (rawPath: string) => {
   const cleaned = rawPath.replace(/\/+$/, '');
@@ -76,6 +78,56 @@ export function App() {
     ? SERVICES.find((s) => `/services/${s.slug}` === currentPath)
     : undefined;
 
+  useEffect(() => {
+    const seoMap: Record<string, { title: string; desc: string }> = {
+      '/': {
+        title: 'inzane.marketing | Performance Marketing & Digital Growth Agency',
+        desc: 'Sub-second web engineering, profit-driven Meta & Google Ads, automated GoHighLevel pipelines, and creative production under one roof.',
+      },
+      '/services': {
+        title: 'Services | inzane.marketing',
+        desc: 'Explore custom web development, Meta Ads, Google Ads, GoHighLevel CRM automation, video editing, and brand design by inzane.marketing.',
+      },
+      '/portfolio': {
+        title: 'Portfolio & Case Studies | inzane.marketing',
+        desc: 'Real client results across web development, Meta & Google Ads, GoHighLevel automation, and creative production.',
+      },
+      '/about-us': {
+        title: 'About Us | inzane.marketing',
+        desc: 'Meet the builders, media buyers, GoHighLevel architects, and creative designers behind inzane.marketing.',
+      },
+      '/contact': {
+        title: 'Contact Us | inzane.marketing',
+        desc: 'Start a conversation with inzane.marketing. Reach us by phone, WhatsApp, email, or submit your project brief.',
+      },
+      '/privacy-policy': {
+        title: 'Privacy Policy | inzane.marketing',
+        desc: 'Read how inzane.marketing collects, uses, and protects your personal and project information.',
+      },
+      '/terms-and-conditions': {
+        title: 'Terms & Conditions | inzane.marketing',
+        desc: 'Review the Terms & Conditions for using inzane.marketing and partnering with our agency.',
+      },
+    };
+
+    const meta = matchedService
+      ? {
+          title: `${matchedService.title} | inzane.marketing`,
+          desc: matchedService.description,
+        }
+      : seoMap[currentPath] ?? seoMap['/'];
+
+    document.title = meta.title;
+    const descTag = document.querySelector('meta[name="description"]');
+    if (descTag) {
+      descTag.setAttribute('content', meta.desc);
+    }
+    const canonicalTag = document.querySelector('link[rel="canonical"]');
+    if (canonicalTag) {
+      canonicalTag.setAttribute('href', `https://inzane.marketing${currentPath === '/' ? '/' : currentPath}`);
+    }
+  }, [currentPath, matchedService]);
+
   const renderPage = () => {
     if (matchedService) {
       return (
@@ -117,6 +169,10 @@ export function App() {
             onNavigateRoute={navigateRoute}
           />
         );
+      case '/privacy-policy':
+        return <PrivacyPolicyPage onNavigateRoute={navigateRoute} />;
+      case '/terms-and-conditions':
+        return <TermsPage onNavigateRoute={navigateRoute} />;
       default:
         return (
           <>

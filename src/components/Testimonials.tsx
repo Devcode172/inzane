@@ -21,10 +21,6 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onOpenProposal }) =>
       <div className="container">
         <div className="testimonials-header">
           <div>
-            <div className="testimonials-badge">
-              <span className="testimonials-badge__dot" />
-              <span>CLIENT RESULTS</span>
-            </div>
             <h2 className="testimonials-heading">
               What Clients Say{' '}
               <span className="testimonials-heading__accent">After Working With Us</span>

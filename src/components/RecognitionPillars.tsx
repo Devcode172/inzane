@@ -42,7 +42,6 @@ export const RecognitionPillars: React.FC = () => {
       <div className="container">
         <div className="why-header">
           <div>
-            <span className="eyebrow">WHY INZANE</span>
             <h2 className="why-heading">
               Why Ambitious Brands Switch to{' '}
               <span className="why-heading__accent">Inzane Marketing</span>

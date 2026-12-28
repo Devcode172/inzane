@@ -9,7 +9,6 @@ export const InsightsFaq: React.FC = () => {
   return (
     <section id="insights" className="section insights-section">
       <div className="container">
-        <span className="eyebrow">INSIGHTS &amp; STRATEGY</span>
         <h2 className="section-heading">Performance Marketing Insights</h2>
 
         <div className="insights-grid">
@@ -43,7 +42,6 @@ export const InsightsFaq: React.FC = () => {
         {/* Clean FAQ Accordion */}
         <div className="faq-block">
           <div className="faq-block__header">
-            <span className="eyebrow">FAQ</span>
             <h3 className="faq-block__title">Common Questions About Working With Inzane</h3>
           </div>
 

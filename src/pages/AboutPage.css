@@ -1,0 +1,346 @@
+.ab-hero {
+  padding-block: clamp(3.5rem, 6vw, 5.25rem);
+  background: radial-gradient(
+    ellipse 80% 55% at 50% 0%,
+    rgba(251, 32, 0, 0.06) 0%,
+    var(--color-bg) 72%
+  );
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ab-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .ab-hero-grid {
+    grid-template-columns: 1.2fr 0.85fr;
+    gap: 3.5rem;
+  }
+}
+
+.ab-hero-title {
+  font-size: clamp(2.2rem, 4.3vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  color: var(--color-dark);
+}
+
+.ab-hero-title__accent {
+  background: linear-gradient(135deg, #121417 10%, #fb2000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme='dark'] .ab-hero-title__accent {
+  background: linear-gradient(135deg, #ffffff 10%, #fb2000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ab-hero-sub {
+  margin-top: 1.25rem;
+  font-size: 1.05rem;
+  color: var(--color-body);
+  line-height: 1.65;
+  max-width: 56ch;
+}
+
+.ab-hero-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Right Snapshot Card */
+.ab-snapshot {
+  background:
+    radial-gradient(ellipse 85% 65% at 100% 0%, rgba(251, 32, 0, 0.2) 0%, rgba(18, 20, 23, 0) 65%),
+    #121417;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  color: #ffffff;
+  box-shadow: 0 24px 56px rgba(18, 20, 23, 0.15);
+}
+
+.ab-snapshot__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.ab-snapshot__cell {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 1.15rem 1rem;
+}
+
+.ab-snapshot__cell strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-accent-bright);
+  line-height: 1.1;
+}
+
+.ab-snapshot__cell span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.35;
+}
+
+.ab-snapshot__note {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.84375rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+/* Story Split Section */
+.ab-story {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ab-story-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .ab-story-grid {
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: 4rem;
+  }
+}
+
+.ab-story-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.7vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--color-dark);
+  padding-left: 1.35rem;
+  border-left: 3.5px solid var(--color-accent);
+}
+
+.ab-story-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.ab-story-prose p {
+  font-size: 1.0125rem;
+  color: var(--color-body);
+  line-height: 1.72;
+}
+
+/* Operating Principles */
+.ab-principles {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ab-principles-grid {
+  margin-top: 2.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 860px) {
+  .ab-principles-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ab-principle-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  padding: 1.85rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+
+.ab-principle-card:hover {
+  border-color: rgba(251, 32, 0, 0.35);
+  transform: translateY(-3px);
+}
+
+.ab-principle-card__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background-color: var(--color-accent-soft);
+  border: 1px solid rgba(251, 32, 0, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.ab-principle-card h3 {
+  font-size: 1.225rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 0.65rem;
+}
+
+.ab-principle-card p {
+  font-size: 0.9375rem;
+  color: var(--color-body);
+  line-height: 1.62;
+}
+
+/* Growth Pod Specialists */
+.ab-pod {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ab-pod-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.ab-pod-sub {
+  max-width: 48ch;
+  font-size: 0.9875rem;
+  color: var(--color-body);
+  line-height: 1.6;
+}
+
+.ab-pod-grid {
+  margin-top: 2.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.125rem;
+}
+
+@media (min-width: 640px) {
+  .ab-pod-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .ab-pod-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ab-pod-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-top: 3px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.35rem;
+}
+
+.ab-pod-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.ab-pod-card h3 {
+  font-size: 1.09375rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 0.5rem;
+}
+
+.ab-pod-card p {
+  font-size: 0.8875rem;
+  color: var(--color-body);
+  line-height: 1.58;
+}
+
+/* Who We Partner With */
+.ab-stages {
+  background-color: var(--color-surface);
+}
+
+.ab-stages-grid {
+  margin-top: 2.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 860px) {
+  .ab-stages-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ab-stage-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.ab-stage-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 0.6rem;
+}
+
+.ab-stage-card p {
+  font-size: 0.9375rem;
+  color: var(--color-body);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.ab-stage-card__list {
+  list-style: none;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ab-stage-card__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}

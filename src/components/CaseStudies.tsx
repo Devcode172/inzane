@@ -11,7 +11,6 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({ onSelectCase }) => {
   return (
     <section id="case-studies" className="section case-studies-section">
       <div className="container">
-        <span className="eyebrow">CASE STUDIES</span>
         <h2 className="section-heading">Growth Backed by Real Numbers</h2>
 
         <div className="cases-grid">

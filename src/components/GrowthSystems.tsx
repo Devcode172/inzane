@@ -53,7 +53,6 @@ export const GrowthSystems: React.FC<GrowthSystemsProps> = ({ onOpenProposal }) 
   return (
     <section className="section systems-section">
       <div className="container">
-        <span className="eyebrow">GROWTH ARCHITECTURE</span>
         <h2 className="section-heading">Systems We Build for Predictable Revenue</h2>
 
         <div className="systems-grid">

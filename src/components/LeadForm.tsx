@@ -30,7 +30,6 @@ export const LeadForm: React.FC<LeadFormProps> = ({ prefillTopic }) => {
     <section id="contact" className="section lead-section">
       <div className="container lead-container">
         <div className="lead-header">
-          <span className="eyebrow">GET STARTED</span>
           <h2 className="section-heading lead-heading">Get a Free Strategy Session</h2>
           <p className="lead-subcopy">
             Tell us about your website, ad spend, or automation goals. We’ll audit your funnel

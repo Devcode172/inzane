@@ -51,7 +51,6 @@ export const EngagementModels: React.FC<EngagementModelsProps> = ({ onSelectMode
       <div className="container">
         <div className="engagement-top">
           <div>
-            <span className="eyebrow">ENGAGEMENT MODELS</span>
             <h2 className="engagement-title">How We Work With You</h2>
           </div>
           <p className="engagement-sub">
