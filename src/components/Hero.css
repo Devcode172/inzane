@@ -1,6 +1,5 @@
 .hero-section {
   position: relative;
-  padding-top: clamp(3.5rem, 6vw, 5.5rem);
   background: radial-gradient(
     ellipse 80% 50% at 50% 0%,
     rgba(251, 32, 0, 0.04) 0%,
@@ -11,7 +10,11 @@
 
 .hero-stage {
   position: relative;
-  padding-bottom: clamp(3.5rem, 6vw, 5.25rem);
+  min-height: calc(100dvh - 75px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(3rem, 5vw, 4.5rem);
 }
 
 .hero-content {
