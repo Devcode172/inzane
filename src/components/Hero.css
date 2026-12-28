@@ -51,19 +51,28 @@
 }
 
 .hero-title {
-  font-size: clamp(2.5rem, 5.6vw, 4.35rem);
+  font-size: clamp(1.75rem, 5.2vw, 4.15rem);
   font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   color: var(--color-dark);
+  text-wrap: balance;
+  max-width: 18ch;
 }
 
 .hero-title__accent {
-  display: inline-block;
+  display: inline;
   background: linear-gradient(135deg, #121417 15%, #fb2000 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+@media (min-width: 768px) {
+  .hero-title {
+    line-height: 1.07;
+    letter-spacing: -0.035em;
+  }
 }
 
 .hero-subtitle {

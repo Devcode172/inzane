@@ -144,11 +144,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenProposal, onExploreServices })
         </div>
 
         <div className="hero-content">
-          <span className="hero-pill">
-            <span className="hero-pill__dot" />
-            Startups • Emerging Businesses • Enterprises
-          </span>
-
           <h1 className="hero-title">
             Performance Marketing &amp; Digital Growth{' '}
             <span className="hero-title__accent">Engineered to Scale</span>
