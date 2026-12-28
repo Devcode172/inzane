@@ -1,0 +1,48 @@
+.dark-banner-section {
+  padding-block: 2rem;
+}
+
+.dark-banner {
+  border-radius: var(--radius-xl);
+  padding: clamp(2.75rem, 6vw, 4.75rem) clamp(1.5rem, 5vw, 4rem);
+  text-align: center;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dark-banner__content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.dark-banner__eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-accent-bright);
+  margin-bottom: 1rem;
+}
+
+.dark-banner__title {
+  font-size: clamp(1.85rem, 3.8vw, 3rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.12;
+}
+
+.dark-banner__sub {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.65;
+}
+
+.dark-banner__btn {
+  margin-top: 2rem;
+  min-width: 240px;
+  padding: 1rem 2.25rem;
+}

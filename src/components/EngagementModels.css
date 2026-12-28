@@ -1,0 +1,137 @@
+.engagement-section {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: clamp(3.5rem, 5.5vw, 5rem);
+}
+
+.engagement-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+}
+
+.engagement-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  color: var(--color-dark);
+}
+
+.engagement-sub {
+  max-width: 44ch;
+  font-size: 0.96875rem;
+  color: var(--color-body);
+  line-height: 1.6;
+}
+
+.engagement-grid {
+  margin-top: 2.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.125rem;
+}
+
+@media (min-width: 640px) {
+  .engagement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .engagement-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.engagement-card {
+  position: relative;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.22s var(--ease-out), transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+}
+
+.engagement-card:hover {
+  border-color: #c2c6cc;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(18, 20, 23, 0.06);
+}
+
+.engagement-card--featured {
+  background-color: var(--color-surface);
+  border-color: rgba(251, 32, 0, 0.35);
+  box-shadow: inset 0 3px 0 0 var(--color-accent);
+}
+
+.engagement-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.125rem;
+}
+
+.engagement-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--color-accent-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.engagement-card__tag {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+}
+
+.engagement-card__tag--accent {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.engagement-card__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 0.5rem;
+}
+
+.engagement-card__desc {
+  font-size: 0.8875rem;
+  color: var(--color-body);
+  line-height: 1.58;
+  flex: 1;
+}
+
+.engagement-card__link {
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.84375rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  transition: color 0.2s, gap 0.2s;
+}
+
+.engagement-card__link:hover {
+  color: var(--color-accent);
+  gap: 0.55rem;
+}

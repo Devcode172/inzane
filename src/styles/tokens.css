@@ -1,0 +1,44 @@
+:root {
+  /* Brand & Accent */
+  --color-accent: #fb2000;
+  --color-accent-bright: #ff2f2f;
+  --color-accent-hover: #e01b00;
+  --color-accent-soft: rgba(251, 32, 0, 0.08);
+  --color-accent-soft-strong: rgba(251, 32, 0, 0.14);
+
+  /* Dark Surfaces & Ink */
+  --color-dark: #121417;
+  --color-dark-elevated: #1a1d22;
+  --color-ink: #212121;
+  --color-body: #4e4b66;
+  --color-muted: #858585;
+  --color-muted-light: #8d96a5;
+
+  /* Light Surfaces & Borders */
+  --color-bg: #ffffff;
+  --color-surface: #f5f6f8;
+  --color-surface-alt: #f4f4f4;
+  --color-border: #e2e5e9;
+  --color-border-strong: #dedfe0;
+
+  /* Status */
+  --color-emerald: #10b981;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Layout */
+  --container-max: 1240px;
+  --section-py: clamp(4.5rem, 7vw, 6.75rem);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

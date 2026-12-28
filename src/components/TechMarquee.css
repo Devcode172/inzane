@@ -1,0 +1,187 @@
+.tools-section {
+  background-color: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.tools-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: end;
+}
+
+@media (min-width: 960px) {
+  .tools-header {
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 3rem;
+  }
+}
+
+.tools-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-dark);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1.125rem;
+}
+
+.tools-badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(251, 32, 0, 0.16);
+}
+
+.tools-heading {
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-dark);
+  max-width: 18ch;
+}
+
+.tools-heading__accent {
+  background: linear-gradient(135deg, #121417 10%, #fb2000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tools-header__sub {
+  font-size: 1.03125rem;
+  color: var(--color-body);
+  line-height: 1.65;
+}
+
+/* Marquee Stage */
+.tools-stage {
+  margin-top: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.tools-marquee-row {
+  display: flex;
+  overflow: hidden;
+}
+
+.tools-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.tools-track--left {
+  animation: marqueeLeft 44s linear infinite;
+}
+
+.tools-track--right {
+  animation: marqueeRight 48s linear infinite;
+}
+
+.tools-stage:hover .tools-track {
+  animation-play-state: paused;
+}
+
+.tool-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-bg);
+  box-shadow: 0 6px 18px rgba(18, 20, 23, 0.04);
+  white-space: nowrap;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.tool-card:hover {
+  border-color: rgba(251, 32, 0, 0.45);
+  transform: translateY(-2px);
+}
+
+.tool-card__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--color-accent-soft);
+  border: 1px solid rgba(251, 32, 0, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tool-card__icon--alt {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.tool-card__meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.tool-card__name {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  line-height: 1.2;
+}
+
+.tool-card__cat {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+/* 3-Column Stack Architecture Strip */
+.tools-groups {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .tools-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tools-group-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.5rem;
+}
+
+.tools-group-card h3 {
+  font-size: 1.03125rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 0.4rem;
+}
+
+.tools-group-card p {
+  font-size: 0.875rem;
+  color: var(--color-body);
+  line-height: 1.58;
+}

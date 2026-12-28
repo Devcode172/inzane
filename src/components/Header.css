@@ -1,0 +1,297 @@
+.site-header-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-bg);
+}
+
+.promo-bar {
+  background: linear-gradient(90deg, #121417 0%, #2b0b08 55%, #5c0f06 100%);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  padding-block: 0.625rem;
+}
+
+.promo-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: 1rem;
+}
+
+.promo-bar__text {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  padding-right: 1.75rem;
+}
+
+.promo-bar__highlight {
+  color: var(--color-accent-bright);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.promo-bar__highlight:hover {
+  color: #ff6b57;
+}
+
+.promo-bar__close {
+  position: absolute;
+  right: clamp(1.25rem, 4vw, 2.5rem);
+  color: rgba(255, 255, 255, 0.7);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border-radius: 6px;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.promo-bar__close:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.main-header {
+  border-bottom: 1px solid var(--color-border);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.main-header__inner {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.brand-lockup:hover {
+  transform: scale(1.02);
+}
+
+/* Front-facing desktop navigation */
+.desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+@media (min-width: 960px) {
+  .desktop-nav {
+    display: flex;
+  }
+}
+
+.desktop-nav__dropdown {
+  position: relative;
+}
+
+.desktop-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.desktop-nav__link:hover,
+.desktop-nav__link--active {
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
+
+.desktop-dropdown-panel button.dropdown-item--active {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.desktop-nav__trigger svg {
+  transition: transform 0.2s var(--ease-out);
+}
+
+.desktop-nav__trigger svg.rotated {
+  transform: rotate(180deg);
+}
+
+.desktop-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  width: 280px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+  box-shadow: 0 20px 48px rgba(18, 20, 23, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.desktop-dropdown-panel button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-align: left;
+  transition: background-color 0.18s, color 0.18s;
+}
+
+.desktop-dropdown-panel button:hover {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.main-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.header-cta-pill {
+  display: none;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.header-cta-pill:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+@media (min-width: 768px) {
+  .header-cta-pill {
+    display: inline-flex;
+  }
+}
+
+.menu-toggle-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-dark);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+@media (min-width: 960px) {
+  .menu-toggle-btn {
+    display: none;
+  }
+}
+
+.menu-toggle-btn:hover {
+  border-color: var(--color-dark);
+  background-color: var(--color-surface);
+}
+
+/* Mobile Accordion Drawer */
+.drawer-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 24px 48px rgba(18, 20, 23, 0.12);
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.drawer-menu {
+  padding-block: 1.5rem 2rem;
+}
+
+.drawer-row,
+.drawer-link {
+  width: 100%;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.drawer-row__trigger,
+.drawer-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.125rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  text-align: left;
+  transition: color 0.2s;
+}
+
+.drawer-row__trigger:hover,
+.drawer-link:hover {
+  color: var(--color-accent);
+}
+
+.drawer-row__trigger svg {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.drawer-row__trigger svg.rotated {
+  transform: rotate(180deg);
+}
+
+.drawer-sublinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.625rem;
+  padding-bottom: 1.25rem;
+}
+
+.drawer-sublinks button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.drawer-sublinks button:hover {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.drawer-footer-cta {
+  margin-top: 1.5rem;
+}
