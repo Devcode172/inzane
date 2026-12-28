@@ -15,6 +15,7 @@ import { EngagementModels } from './components/EngagementModels';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { DetailModal } from './components/DetailModal';
+import { ScrollToTop } from './components/ScrollToTop';
 import { ServicesOverviewPage } from './pages/ServicesOverviewPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { AboutPage } from './pages/AboutPage';
@@ -263,6 +264,16 @@ export function App() {
         caseStudy={selectedCase}
         onClose={() => setSelectedCase(null)}
         onRequestProposal={(topic) => handleOpenProposal(topic)}
+      />
+
+      <ScrollToTop
+        onScrollTop={() => {
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(0);
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }}
       />
     </>
   );
