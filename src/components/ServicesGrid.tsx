@@ -40,7 +40,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
                   <span className="service-tab__text">
                     <span className="service-tab__title">{service.title}</span>
                     <span className="service-tab__sub">
-                      {service.tags.join(' • ')}
+                      {service.tags.join(' / ')}
                     </span>
                   </span>
                   {isActive && (

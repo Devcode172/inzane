@@ -319,7 +319,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     title: 'D2C Apparel Storefront & Full-Funnel Paid Scaling',
     summary:
       'Rebuilt mobile product landing pages and deployed weekly UGC video ad sprints across Meta & Google Shopping.',
-    impact: '+312% Blended ROAS • -42% CPA',
+    impact: '+312% Blended ROAS | -42% CPA',
     tags: ['Web Development', 'Meta Ads', 'Google Ads', 'Video Editing'],
     variant: 'dark-scarlet',
   },
@@ -330,7 +330,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     title: 'Automated B2B Lead Qualification & Calendar Engine',
     summary:
       'Connected high-intent Google Search ads directly to GoHighLevel SMS/email workflows with sub-90s response.',
-    impact: '4.8x Qualified Pipeline • < 90s Speed-to-Lead',
+    impact: '4.8x Qualified Pipeline | < 90s Speed-to-Lead',
     tags: ['GoHighLevel', 'Google Ads', 'Landing Pages'],
     variant: 'dark-obsidian',
   },
@@ -341,7 +341,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     title: 'High-Converting Real Estate Video & Lead-Gen Funnels',
     summary:
       'Produced modular Reels/TikTok ad creatives paired with instant GoHighLevel WhatsApp qualification.',
-    impact: '-49% Cost Per Lead • 2.4x Show-Up Rate',
+    impact: '-49% Cost Per Lead | 2.4x Show-Up Rate',
     tags: ['Video Editing', 'Meta Ads', 'GoHighLevel'],
     variant: 'dark-scarlet',
   },
@@ -352,7 +352,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     title: 'Brand Identity Refresh & Sub-Second eCommerce Build',
     summary:
       'Designed a modern brand system and custom-engineered a conversion-focused storefront with server-side CAPI.',
-    impact: '+240% Conversion Rate • 99 Lighthouse Score',
+    impact: '+240% Conversion Rate | 99 Lighthouse Score',
     tags: ['Web Development', 'Graphic Design', 'Meta Ads'],
     variant: 'dark-obsidian',
   },

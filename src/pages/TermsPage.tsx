@@ -26,7 +26,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigateRoute }) => {
               <span>
                 Effective Date: <strong>December 28, 2026</strong>
               </span>
-              <span>•</span>
+              <span>|</span>
               <span>
                 Applies to: <strong>inzane.marketing</strong>
               </span>

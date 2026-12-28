@@ -31,7 +31,7 @@ export const InsightsFaq: React.FC = () => {
                 <p className="insight-card__excerpt">{post.excerpt}</p>
                 <div className="insight-card__meta">
                   <span>{post.date}</span>
-                  <span>•</span>
+                  <span>|</span>
                   <span>{post.readTime}</span>
                 </div>
               </div>

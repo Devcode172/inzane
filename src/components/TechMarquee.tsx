@@ -33,14 +33,14 @@ const ROW_1_TOOLS: ToolItem[] = [
 ];
 
 const ROW_2_TOOLS: ToolItem[] = [
-  { name: 'Adobe Premiere Pro', category: 'Video Ads', icon: <Film size={17} color="#121417" /> },
-  { name: 'Figma', category: 'UI/UX Systems', icon: <Palette size={17} color="#121417" /> },
-  { name: 'Adobe Photoshop', category: 'Ad Creatives', icon: <Sparkles size={17} color="#121417" /> },
-  { name: 'Adobe Illustrator', category: 'Brand Identity', icon: <Palette size={17} color="#121417" /> },
-  { name: 'Shopify Plus', category: 'eCommerce', icon: <ShoppingBag size={17} color="#121417" /> },
-  { name: 'Zapier', category: 'Workflows', icon: <Zap size={17} color="#121417" /> },
-  { name: 'Looker Studio', category: 'Live Reporting', icon: <BarChart3 size={17} color="#121417" /> },
-  { name: 'Stripe', category: 'Payments', icon: <Cpu size={17} color="#121417" /> },
+  { name: 'Adobe Premiere Pro', category: 'Video Ads', icon: <Film size={17} /> },
+  { name: 'Figma', category: 'UI/UX Systems', icon: <Palette size={17} /> },
+  { name: 'Adobe Photoshop', category: 'Ad Creatives', icon: <Sparkles size={17} /> },
+  { name: 'Adobe Illustrator', category: 'Brand Identity', icon: <Palette size={17} /> },
+  { name: 'Shopify Plus', category: 'eCommerce', icon: <ShoppingBag size={17} /> },
+  { name: 'Zapier', category: 'Workflows', icon: <Zap size={17} /> },
+  { name: 'Looker Studio', category: 'Live Reporting', icon: <BarChart3 size={17} /> },
+  { name: 'Stripe', category: 'Payments', icon: <Cpu size={17} /> },
 ];
 
 const STACK_GROUPS = [

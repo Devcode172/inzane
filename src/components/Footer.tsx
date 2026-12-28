@@ -78,7 +78,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateRoute }) => {
               </a>
               <div className="footer-contact-pill">
                 <MapPin size={15} color="#fb2000" />
-                <span>Lahore, Pakistan • Serving Clients Globally</span>
+                <span>Lahore, Pakistan (Serving Clients Globally)</span>
               </div>
             </div>
           </div>
