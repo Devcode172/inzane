@@ -26,11 +26,24 @@ const normalizePath = (rawPath: string) => {
 };
 
 export function App() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const saved = localStorage.getItem('inzane-theme');
+    return saved === 'dark' ? 'dark' : 'light';
+  });
   const [currentPath, setCurrentPath] = useState<string>(() =>
     normalizePath(window.location.pathname)
   );
   const [selectedCase, setSelectedCase] = useState<CaseStudyItem | null>(null);
   const [prefillTopic, setPrefillTopic] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('inzane-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
 
   useEffect(() => {
     const onPopState = () => {
@@ -133,6 +146,8 @@ export function App() {
       <Preloader />
       <Header
         currentPath={currentPath}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onNavigateRoute={navigateRoute}
         onOpenProposal={() => handleOpenProposal()}
       />

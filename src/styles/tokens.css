@@ -42,3 +42,24 @@
   /* Transitions */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+[data-theme='dark'] {
+  --color-accent: #fb2000;
+  --color-accent-bright: #ff3b22;
+  --color-accent-hover: #e01b00;
+  --color-accent-soft: rgba(251, 32, 0, 0.15);
+  --color-accent-soft-strong: rgba(251, 32, 0, 0.24);
+
+  --color-dark: #f4f6f8;
+  --color-dark-elevated: #1c2028;
+  --color-ink: #e5e7eb;
+  --color-body: #a4acb9;
+  --color-muted: #8b94a3;
+  --color-muted-light: #6e7685;
+
+  --color-bg: #0c0e12;
+  --color-surface: #14171d;
+  --color-surface-alt: #1a1e26;
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 255, 255, 0.15);
+}

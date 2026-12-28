@@ -204,3 +204,61 @@ img, svg {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Dark Theme Surface & Accent Adjustments */
+[data-theme='dark'] .main-header {
+  background-color: rgba(12, 14, 18, 0.9);
+}
+
+[data-theme='dark'] .hero-section,
+[data-theme='dark'] .page-hero {
+  background: radial-gradient(
+    ellipse 80% 50% at 50% 0%,
+    rgba(251, 32, 0, 0.1) 0%,
+    #0c0e12 72%
+  );
+}
+
+[data-theme='dark'] .hero-ribbed-band__fade {
+  background: linear-gradient(180deg, #0c0e12 0%, rgba(12, 14, 18, 0) 100%);
+}
+
+[data-theme='dark'] .hero-title__accent,
+[data-theme='dark'] .who-title__accent,
+[data-theme='dark'] .tools-heading__accent,
+[data-theme='dark'] .why-heading__accent,
+[data-theme='dark'] .testimonials-heading__accent {
+  background: linear-gradient(135deg, #ffffff 10%, #fb2000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme='dark'] .glass-tile {
+  background: rgba(251, 32, 0, 0.12);
+  border-color: rgba(251, 32, 0, 0.32);
+}
+
+[data-theme='dark'] .service-panel__cta {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+[data-theme='dark'] .service-panel__cta:hover {
+  background-color: var(--color-accent-hover);
+}
+
+[data-theme='dark'] .who-stat-strip {
+  background-color: #14171d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='dark'] .t-card__avatar {
+  background-color: #232834;
+  color: #ffffff;
+}
+
+[data-theme='dark'] .site-footer {
+  background-color: #080a0d;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}

@@ -1,24 +1,57 @@
-import React, { useState } from 'react';
-import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-react';
-import { SERVICES } from '../data/agencyData';
+import React, { useEffect, useState } from 'react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Code2,
+  Film,
+  Megaphone,
+  Menu,
+  Moon,
+  Palette,
+  Search,
+  Sun,
+  Workflow,
+  X,
+} from 'lucide-react';
+import { SERVICES, ServiceItem } from '../data/agencyData';
 import { InzaneLogo } from './InzaneLogo';
 import './Header.css';
 
 interface HeaderProps {
   currentPath: string;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
   onNavigateRoute: (path: string) => void;
   onOpenProposal: () => void;
 }
 
+const serviceIcons: Record<ServiceItem['iconKey'], React.ReactNode> = {
+  web: <Code2 size={16} color="#fb2000" />,
+  meta: <Megaphone size={16} color="#fb2000" />,
+  google: <Search size={16} color="#fb2000" />,
+  ghl: <Workflow size={16} color="#fb2000" />,
+  video: <Film size={16} color="#fb2000" />,
+  design: <Palette size={16} color="#fb2000" />,
+};
+
 export const Header: React.FC<HeaderProps> = ({
   currentPath,
+  theme,
+  onToggleTheme,
   onNavigateRoute,
   onOpenProposal,
 }) => {
-  const [showPromo, setShowPromo] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleRouteClick = (path: string) => {
     setMenuOpen(false);
@@ -32,138 +65,157 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="site-header-wrap">
-      {showPromo && (
-        <div className="promo-bar">
-          <div className="container promo-bar__inner">
-            <p className="promo-bar__text">
-              New: Scale faster with custom Web Builds, Meta &amp; Google Ads + GoHighLevel Automation:{' '}
-              <button
-                type="button"
-                className="promo-bar__highlight"
-                onClick={onOpenProposal}
-              >
-                Book a Free Strategy Session
-              </button>
-            </p>
-            <button
-              type="button"
-              className="promo-bar__close"
-              aria-label="Dismiss announcement"
-              onClick={() => setShowPromo(false)}
-            >
-              <X size={16} />
-            </button>
-          </div>
-        </div>
-      )}
+    <header className={`site-header-wrap ${scrolled ? 'site-header-wrap--scrolled' : ''}`}>
+      <div className="container main-header">
+        <a
+          href="/"
+          className="brand-lockup"
+          aria-label="inzane.marketing home"
+          onClick={(e) => {
+            e.preventDefault();
+            handleRouteClick('/');
+          }}
+        >
+          <InzaneLogo variant="full" theme={theme} size={36} />
+        </a>
 
-      <div className="main-header">
-        <div className="container main-header__inner">
-          <a
-            href="/"
-            className="brand-lockup"
-            aria-label="inzane.marketing home"
-            onClick={(e) => {
-              e.preventDefault();
-              handleRouteClick('/');
-            }}
+        {/* Clean Editorial Desktop Navigation */}
+        <nav className="desktop-nav" aria-label="Main navigation">
+          <button
+            type="button"
+            className={`desktop-nav__link ${
+              currentPath === '/' ? 'desktop-nav__link--active' : ''
+            }`}
+            onClick={() => handleRouteClick('/')}
           >
-            <InzaneLogo variant="full" size={36} />
-          </a>
+            Home
+          </button>
 
-          {/* Front-facing desktop navigation menu */}
-          <nav className="desktop-nav" aria-label="Main navigation">
+          <div
+            className="desktop-nav__dropdown"
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+          >
             <button
               type="button"
-              className={`desktop-nav__link ${currentPath === '/' ? 'desktop-nav__link--active' : ''}`}
-              onClick={() => handleRouteClick('/')}
+              className={`desktop-nav__link desktop-nav__trigger ${
+                currentPath.startsWith('/services') ? 'desktop-nav__link--active' : ''
+              }`}
+              aria-expanded={servicesOpen}
+              onClick={() => handleRouteClick('/services')}
             >
-              Home
+              <span>Services</span>
+              <ChevronDown size={14} className={servicesOpen ? 'rotated' : ''} />
             </button>
 
-            <div
-              className="desktop-nav__dropdown"
-              onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
-            >
-              <button
-                type="button"
-                className={`desktop-nav__link desktop-nav__trigger ${
-                  currentPath.startsWith('/services') ? 'desktop-nav__link--active' : ''
-                }`}
-                aria-expanded={servicesOpen}
-                onClick={() => handleRouteClick('/services')}
-              >
-                <span>Services</span>
-                <ChevronDown size={15} className={servicesOpen ? 'rotated' : ''} />
-              </button>
-
-              {servicesOpen && (
-                <div className="desktop-dropdown-panel">
-                  {SERVICES.map((service) => (
+            {servicesOpen && (
+              <div className="mega-dropdown">
+                <div className="mega-dropdown__panel">
+                  <div className="mega-spotlight">
+                    <span className="mega-spotlight__eyebrow">CAPABILITIES</span>
+                    <h3 className="mega-spotlight__title">Full-Stack Growth</h3>
+                    <p className="mega-spotlight__desc">
+                      Web engineering, paid ads, GoHighLevel CRM, and creative working as one system.
+                    </p>
                     <button
-                      key={service.id}
                       type="button"
-                      className={
-                        currentPath === `/services/${service.slug}` ? 'dropdown-item--active' : ''
-                      }
-                      onClick={() => handleRouteClick(`/services/${service.slug}`)}
+                      className="mega-spotlight__btn"
+                      onClick={() => handleRouteClick('/services')}
                     >
-                      {service.title} <ArrowUpRight size={14} />
+                      <span>All Services</span>
+                      <ArrowRight size={14} />
                     </button>
-                  ))}
+                  </div>
+
+                  <div className="mega-services-grid">
+                    {SERVICES.map((service) => {
+                      const isActive = currentPath === `/services/${service.slug}`;
+                      return (
+                        <button
+                          key={service.id}
+                          type="button"
+                          className={`mega-service-row ${
+                            isActive ? 'mega-service-row--active' : ''
+                          }`}
+                          onClick={() => handleRouteClick(`/services/${service.slug}`)}
+                        >
+                          <span className="mega-service-row__icon" aria-hidden="true">
+                            {serviceIcons[service.iconKey]}
+                          </span>
+                          <span className="mega-service-row__text">
+                            <span className="mega-service-row__title">{service.shortTitle}</span>
+                            <span className="mega-service-row__sub">
+                              {service.tags.slice(0, 2).join(' / ')}
+                            </span>
+                          </span>
+                          <ArrowUpRight size={14} className="mega-service-row__arrow" />
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              )}
-            </div>
-
-            <button
-              type="button"
-              className={`desktop-nav__link ${
-                currentPath === '/portfolio' ? 'desktop-nav__link--active' : ''
-              }`}
-              onClick={() => handleRouteClick('/portfolio')}
-            >
-              Portfolio
-            </button>
-            <button
-              type="button"
-              className={`desktop-nav__link ${
-                currentPath === '/about-us' ? 'desktop-nav__link--active' : ''
-              }`}
-              onClick={() => handleRouteClick('/about-us')}
-            >
-              About Us
-            </button>
-            <button
-              type="button"
-              className={`desktop-nav__link ${
-                currentPath === '/contact' ? 'desktop-nav__link--active' : ''
-              }`}
-              onClick={() => handleRouteClick('/contact')}
-            >
-              Contact
-            </button>
-          </nav>
-
-          <div className="main-header__actions">
-            <button
-              type="button"
-              className="header-cta-pill"
-              onClick={onOpenProposal}
-            >
-              Contact Us
-            </button>
-            <button
-              type="button"
-              className="menu-toggle-btn"
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((prev) => !prev)}
-            >
-              {menuOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
+              </div>
+            )}
           </div>
+
+          <button
+            type="button"
+            className={`desktop-nav__link ${
+              currentPath === '/portfolio' ? 'desktop-nav__link--active' : ''
+            }`}
+            onClick={() => handleRouteClick('/portfolio')}
+          >
+            Portfolio
+          </button>
+          <button
+            type="button"
+            className={`desktop-nav__link ${
+              currentPath === '/about-us' ? 'desktop-nav__link--active' : ''
+            }`}
+            onClick={() => handleRouteClick('/about-us')}
+          >
+            About Us
+          </button>
+          <button
+            type="button"
+            className={`desktop-nav__link ${
+              currentPath === '/contact' ? 'desktop-nav__link--active' : ''
+            }`}
+            onClick={() => handleRouteClick('/contact')}
+          >
+            Contact
+          </button>
+        </nav>
+
+        <div className="main-header__actions">
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            onClick={onToggleTheme}
+          >
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+
+          <button
+            type="button"
+            className="header-cta-pill"
+            onClick={onOpenProposal}
+          >
+            <span>Contact Us</span>
+            <ArrowUpRight size={15} />
+          </button>
+
+          <button
+            type="button"
+            className="menu-toggle-btn"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
 
