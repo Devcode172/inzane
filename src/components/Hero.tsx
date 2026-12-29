@@ -100,8 +100,8 @@ const PLATFORM_LOGOS = [
     ),
   },
   {
-    name: 'React & Next.js',
-    role: 'Custom Web Apps',
+    name: 'Custom Code',
+    role: 'Web & App Builds',
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <circle cx="12" cy="12" r="2.1" fill="#00D8FF" />

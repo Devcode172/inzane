@@ -1,5 +1,15 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  Code2,
+  Film,
+  Mail,
+  Megaphone,
+  Palette,
+  Search,
+  Workflow,
+} from 'lucide-react';
 import { SERVICES, ServiceItem } from '../data/agencyData';
 import './ServicesGrid.css';
 
@@ -7,6 +17,16 @@ interface ServicesGridProps {
   onSelectService: (service: ServiceItem) => void;
   onBookCall?: (topic?: string) => void;
 }
+
+const iconMap: Record<ServiceItem['iconKey'], React.ReactNode> = {
+  web: <Code2 size={20} color="#fb2000" />,
+  ads: <Megaphone size={20} color="#fb2000" />,
+  email: <Mail size={20} color="#fb2000" />,
+  ghl: <Workflow size={20} color="#fb2000" />,
+  video: <Film size={20} color="#fb2000" />,
+  design: <Palette size={20} color="#fb2000" />,
+  seo: <Search size={20} color="#fb2000" />,
+};
 
 export const ServicesGrid: React.FC<ServicesGridProps> = ({
   onSelectService,
@@ -53,7 +73,15 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
 
           {/* Right Detail Panel */}
           <div className="service-panel" role="tabpanel">
-            <h3 className="service-panel__title">{activeService.title}</h3>
+            <div className="service-panel__head">
+              <span className="service-panel__icon" aria-hidden="true">
+                {iconMap[activeService.iconKey]}
+              </span>
+              <div>
+                <h3 className="service-panel__title">{activeService.title}</h3>
+                <p className="service-panel__tags">{activeService.tags.join(' / ')}</p>
+              </div>
+            </div>
 
             <hr className="service-panel__divider" />
 
@@ -71,6 +99,15 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
                 </li>
               ))}
             </ul>
+
+            <div className="service-panel__metrics">
+              {activeService.metrics.map((m) => (
+                <div key={m.label} className="service-panel__metric">
+                  <strong>{m.value}</strong>
+                  <span>{m.label}</span>
+                </div>
+              ))}
+            </div>
 
             <hr className="service-panel__divider" />
 

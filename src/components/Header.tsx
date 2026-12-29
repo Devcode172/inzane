@@ -2,15 +2,18 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
+  Calculator,
   ChevronDown,
   Code2,
   Film,
+  Mail,
   Megaphone,
   Menu,
   Moon,
   Palette,
   Search,
   Sun,
+  Users,
   Workflow,
   X,
 } from 'lucide-react';
@@ -28,11 +31,12 @@ interface HeaderProps {
 
 const serviceIcons: Record<ServiceItem['iconKey'], React.ReactNode> = {
   web: <Code2 size={16} color="#fb2000" />,
-  meta: <Megaphone size={16} color="#fb2000" />,
-  google: <Search size={16} color="#fb2000" />,
+  ads: <Megaphone size={16} color="#fb2000" />,
+  email: <Mail size={16} color="#fb2000" />,
   ghl: <Workflow size={16} color="#fb2000" />,
   video: <Film size={16} color="#fb2000" />,
   design: <Palette size={16} color="#fb2000" />,
+  seo: <Search size={16} color="#fb2000" />,
 };
 
 export const Header: React.FC<HeaderProps> = ({
@@ -45,6 +49,8 @@ export const Header: React.FC<HeaderProps> = ({
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
 
   useEffect(() => {
@@ -56,6 +62,8 @@ export const Header: React.FC<HeaderProps> = ({
   const handleRouteClick = (path: string) => {
     setMenuOpen(false);
     setServicesOpen(false);
+    setToolsOpen(false);
+    setAboutOpen(false);
     setExpandedGroup(null);
     onNavigateRoute(path);
   };
@@ -166,15 +174,111 @@ export const Header: React.FC<HeaderProps> = ({
           >
             Portfolio
           </button>
-          <button
-            type="button"
-            className={`desktop-nav__link ${
-              currentPath === '/about-us' ? 'desktop-nav__link--active' : ''
-            }`}
-            onClick={() => handleRouteClick('/about-us')}
+
+          <div
+            className="desktop-nav__dropdown"
+            onMouseEnter={() => setToolsOpen(true)}
+            onMouseLeave={() => setToolsOpen(false)}
           >
-            About Us
-          </button>
+            <button
+              type="button"
+              className={`desktop-nav__link desktop-nav__trigger ${
+                currentPath === '/roi-calculator' ? 'desktop-nav__link--active' : ''
+              }`}
+              aria-expanded={toolsOpen}
+              onClick={() => handleRouteClick('/roi-calculator')}
+            >
+              <span>Tools</span>
+              <ChevronDown size={14} className={toolsOpen ? 'rotated' : ''} />
+            </button>
+
+            {toolsOpen && (
+              <div className="mega-dropdown mega-dropdown--compact">
+                <div className="mega-dropdown__panel mega-dropdown__panel--compact">
+                  <div className="mega-spotlight">
+                    <h3 className="mega-spotlight__title">Growth Tools</h3>
+                    <p className="mega-spotlight__desc">
+                      Free interactive calculators to plan your ad spend, funnel conversion rates, and ROI.
+                    </p>
+                  </div>
+
+                  <div className="mega-tools-list">
+                    <button
+                      type="button"
+                      className={`mega-service-row ${
+                        currentPath === '/roi-calculator' ? 'mega-service-row--active' : ''
+                      }`}
+                      onClick={() => handleRouteClick('/roi-calculator')}
+                    >
+                      <span className="mega-service-row__icon" aria-hidden="true">
+                        <Calculator size={16} color="#fb2000" />
+                      </span>
+                      <span className="mega-service-row__text">
+                        <span className="mega-service-row__title">ROI Calculator</span>
+                        <span className="mega-service-row__sub">
+                          Paid Ads / Funnel ROAS Estimator
+                        </span>
+                      </span>
+                      <ArrowUpRight size={14} className="mega-service-row__arrow" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+          <div
+            className="desktop-nav__dropdown"
+            onMouseEnter={() => setAboutOpen(true)}
+            onMouseLeave={() => setAboutOpen(false)}
+          >
+            <button
+              type="button"
+              className={`desktop-nav__link desktop-nav__trigger ${
+                currentPath === '/about-us' || currentPath === '/our-team'
+                  ? 'desktop-nav__link--active'
+                  : ''
+              }`}
+              aria-expanded={aboutOpen}
+              onClick={() => handleRouteClick('/about-us')}
+            >
+              <span>About Us</span>
+              <ChevronDown size={14} className={aboutOpen ? 'rotated' : ''} />
+            </button>
+
+            {aboutOpen && (
+              <div className="mega-dropdown mega-dropdown--compact">
+                <div className="mega-dropdown__panel mega-dropdown__panel--compact">
+                  <div className="mega-spotlight">
+                    <h3 className="mega-spotlight__title">About inzane.marketing</h3>
+                    <p className="mega-spotlight__desc">
+                      Learn how our agency operates and meet the five specialists driving every campaign.
+                    </p>
+                  </div>
+
+                  <div className="mega-tools-list">
+                    <button
+                      type="button"
+                      className={`mega-service-row ${
+                        currentPath === '/our-team' ? 'mega-service-row--active' : ''
+                      }`}
+                      onClick={() => handleRouteClick('/our-team')}
+                    >
+                      <span className="mega-service-row__icon" aria-hidden="true">
+                        <Users size={16} color="#fb2000" />
+                      </span>
+                      <span className="mega-service-row__text">
+                        <span className="mega-service-row__title">Our Team</span>
+                        <span className="mega-service-row__sub">
+                          Meet the 5 People Behind Your Growth
+                        </span>
+                      </span>
+                      <ArrowUpRight size={14} className="mega-service-row__arrow" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
           <button
             type="button"
             className={`desktop-nav__link ${
@@ -266,13 +370,47 @@ export const Header: React.FC<HeaderProps> = ({
             >
               Portfolio
             </button>
-            <button
-              type="button"
-              className="drawer-link"
-              onClick={() => handleRouteClick('/about-us')}
-            >
-              About Us
-            </button>
+
+            <div className="drawer-row">
+              <button
+                type="button"
+                className="drawer-row__trigger"
+                onClick={() => toggleGroup('tools')}
+              >
+                <span>Tools</span>
+                <ChevronDown
+                  size={18}
+                  className={expandedGroup === 'tools' ? 'rotated' : ''}
+                />
+              </button>
+              {expandedGroup === 'tools' && (
+                <div className="drawer-sublinks">
+                  <button type="button" onClick={() => handleRouteClick('/roi-calculator')}>
+                    ROI Calculator <ArrowUpRight size={14} />
+                  </button>
+                </div>
+              )}
+            </div>
+            <div className="drawer-row">
+              <button
+                type="button"
+                className="drawer-row__trigger"
+                onClick={() => toggleGroup('about')}
+              >
+                <span>About Us</span>
+                <ChevronDown
+                  size={18}
+                  className={expandedGroup === 'about' ? 'rotated' : ''}
+                />
+              </button>
+              {expandedGroup === 'about' && (
+                <div className="drawer-sublinks">
+                  <button type="button" onClick={() => handleRouteClick('/our-team')}>
+                    Our Team <ArrowUpRight size={14} />
+                  </button>
+                </div>
+              )}
+            </div>
             <button
               type="button"
               className="drawer-link"

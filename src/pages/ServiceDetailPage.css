@@ -133,6 +133,125 @@
   border-radius: var(--radius-pill);
 }
 
+/* Sub-Services Breakdown */
+.sd-subservices {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sd-subservices__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.sd-subservices__sub {
+  max-width: 46ch;
+  font-size: 0.9875rem;
+  color: var(--color-body);
+  line-height: 1.6;
+}
+
+.sd-subservices-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .sd-subservices-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .sd-subservices-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sd-subservices-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sd-sub-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-top: 3px solid var(--color-accent);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.22s var(--ease-out), transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+}
+
+.sd-sub-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(18, 20, 23, 0.06);
+}
+
+.sd-sub-card__title {
+  font-size: 1.225rem;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.sd-sub-card__summary {
+  margin-top: 0.65rem;
+  font-size: 0.925rem;
+  color: var(--color-body);
+  line-height: 1.62;
+}
+
+.sd-sub-card__points {
+  list-style: none;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.sd-sub-card__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  line-height: 1.45;
+}
+
+.sd-sub-card__points svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sd-sub-card__cta {
+  margin-top: 1.35rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  align-self: flex-start;
+  transition: gap 0.2s, color 0.2s;
+}
+
+.sd-sub-card__cta:hover {
+  gap: 0.65rem;
+  color: var(--color-accent-hover);
+}
+
 /* Scope & Deliverables Split */
 .sd-scope {
   background-color: var(--color-bg);

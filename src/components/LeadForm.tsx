@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, ChevronDown } from 'lucide-react';
+import { COUNTRY_CODES } from '../data/countryCodes';
 import './LeadForm.css';
 
 interface LeadFormProps {
@@ -9,8 +10,12 @@ interface LeadFormProps {
 export const LeadForm: React.FC<LeadFormProps> = ({ prefillTopic }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [countryCode, setCountryCode] = useState('+92');
+  const [countryIso, setCountryIso] = useState('PK');
   const [phone, setPhone] = useState('');
+
+  const selectedCountry =
+    COUNTRY_CODES.find((c) => c.iso === countryIso) ??
+    COUNTRY_CODES.find((c) => c.iso === 'PK')!;
   const [website, setWebsite] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -89,21 +94,30 @@ export const LeadForm: React.FC<LeadFormProps> = ({ prefillTopic }) => {
             <div className="form-field">
               <label htmlFor="lead-phone">Phone number</label>
               <div className="phone-input-group">
-                <select
-                  aria-label="Country code"
-                  value={countryCode}
-                  onChange={(e) => setCountryCode(e.target.value)}
-                >
-                  <option value="+92">PK +92</option>
-                  <option value="+1">US +1</option>
-                  <option value="+44">UK +44</option>
-                  <option value="+971">AE +971</option>
-                  <option value="+61">AU +61</option>
-                </select>
+                <div className="lf-select-box">
+                  <span className="lf-select-display" aria-hidden="true">
+                    <span className="lf-select-iso">{selectedCountry.iso}</span>
+                    <strong className="lf-select-dial">{selectedCountry.dial}</strong>
+                    <ChevronDown size={14} className="lf-select-chevron" />
+                  </span>
+                  <select
+                    aria-label="Country code"
+                    className="lf-select-native"
+                    value={countryIso}
+                    onChange={(e) => setCountryIso(e.target.value)}
+                  >
+                    {COUNTRY_CODES.map((c) => (
+                      <option key={c.iso} value={c.iso}>
+                        {c.name} ({c.dial})
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 <input
                   id="lead-phone"
                   type="tel"
-                  placeholder="329 667 2190"
+                  className="lf-phone-input"
+                  placeholder="300 123 4567"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                 />

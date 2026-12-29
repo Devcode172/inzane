@@ -19,10 +19,12 @@ import { ScrollToTop } from './components/ScrollToTop';
 import { ServicesOverviewPage } from './pages/ServicesOverviewPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { AboutPage } from './pages/AboutPage';
+import { TeamPage } from './pages/TeamPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
+import { RoiCalculatorPage } from './pages/RoiCalculatorPage';
 
 const normalizePath = (rawPath: string) => {
   const cleaned = rawPath.replace(/\/+$/, '');
@@ -143,6 +145,10 @@ export function App() {
         title: 'About Us | inzane.marketing',
         desc: 'Meet the builders, media buyers, GoHighLevel architects, and creative designers behind inzane.marketing.',
       },
+      '/our-team': {
+        title: 'Our Team | inzane.marketing',
+        desc: 'Meet Zain Bin Abid, Talha, Abdullah Abid, Abdul Basit, and Noman — the specialists behind inzane.marketing.',
+      },
       '/contact': {
         title: 'Contact Us | inzane.marketing',
         desc: 'Start a conversation with inzane.marketing. Reach us by phone, WhatsApp, email, or submit your project brief.',
@@ -154,6 +160,10 @@ export function App() {
       '/terms-and-conditions': {
         title: 'Terms & Conditions | inzane.marketing',
         desc: 'Review the Terms & Conditions for using inzane.marketing and partnering with our agency.',
+      },
+      '/roi-calculator': {
+        title: 'ROI Calculator | inzane.marketing',
+        desc: 'Estimate your monthly leads, orders, ROAS, and revenue growth from paid ads, web CRO, and GoHighLevel automation.',
       },
     };
 
@@ -201,6 +211,13 @@ export function App() {
             onOpenProposal={handleOpenProposal}
           />
         );
+      case '/our-team':
+        return (
+          <TeamPage
+            onNavigateRoute={navigateRoute}
+            onOpenProposal={handleOpenProposal}
+          />
+        );
       case '/portfolio':
         return (
           <PortfolioPage
@@ -220,6 +237,13 @@ export function App() {
         return <PrivacyPolicyPage onNavigateRoute={navigateRoute} />;
       case '/terms-and-conditions':
         return <TermsPage onNavigateRoute={navigateRoute} />;
+      case '/roi-calculator':
+        return (
+          <RoiCalculatorPage
+            onNavigateRoute={navigateRoute}
+            onOpenProposal={handleOpenProposal}
+          />
+        );
       default:
         return (
           <>

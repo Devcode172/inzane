@@ -5,6 +5,7 @@ import {
   ChevronRight,
   Code2,
   Film,
+  Mail,
   Megaphone,
   Palette,
   Search,
@@ -23,11 +24,12 @@ interface ServiceDetailPageProps {
 
 const iconMap: Record<ServiceItem['iconKey'], React.ReactNode> = {
   web: <Code2 size={18} color="#fb2000" />,
-  meta: <Megaphone size={18} color="#fb2000" />,
-  google: <Search size={18} color="#fb2000" />,
+  ads: <Megaphone size={18} color="#fb2000" />,
+  email: <Mail size={18} color="#fb2000" />,
   ghl: <Workflow size={18} color="#fb2000" />,
   video: <Film size={18} color="#fb2000" />,
   design: <Palette size={18} color="#fb2000" />,
+  seo: <Search size={18} color="#fb2000" />,
 };
 
 export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
@@ -95,6 +97,49 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               ))}
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section className="section sd-subservices">
+        <div className="container">
+          <div className="sd-subservices__head">
+            <h2 className="section-heading">
+              What We Offer Under {service.shortTitle}
+            </h2>
+            <p className="sd-subservices__sub">
+              Every specialized area we handle within {service.title.toLowerCase()}, built to work
+              together cleanly.
+            </p>
+          </div>
+
+          <div
+            className={`sd-subservices-grid ${
+              service.subServices.length === 4 ? 'sd-subservices-grid--4' : ''
+            }`}
+          >
+            {service.subServices.map((sub) => (
+              <article key={sub.title} className="sd-sub-card">
+                <h3 className="sd-sub-card__title">{sub.title}</h3>
+                <p className="sd-sub-card__summary">{sub.summary}</p>
+                <ul className="sd-sub-card__points">
+                  {sub.points.map((pt) => (
+                    <li key={pt}>
+                      <CheckCircle2 size={15} color="#fb2000" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  className="sd-sub-card__cta"
+                  onClick={() => onOpenProposal(sub.title)}
+                >
+                  <span>Discuss {sub.title}</span>
+                  <ArrowRight size={15} />
+                </button>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -170,7 +215,12 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         </div>
       </section>
 
-      <DarkBanner onOpenProposal={() => onOpenProposal(service.title)} />
+      <DarkBanner
+        title={`Ready to Get Started With ${service.shortTitle}?`}
+        subtitle={`Let’s look at your current ${service.shortTitle.toLowerCase()} setup, spot what is holding back results, and map out a clear plan for your business.`}
+        ctaText={`Discuss ${service.shortTitle}`}
+        onOpenProposal={() => onOpenProposal(service.title)}
+      />
     </div>
   );
 };

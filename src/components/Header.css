@@ -113,6 +113,22 @@
   width: 680px;
 }
 
+.mega-dropdown--compact {
+  width: 490px;
+}
+
+.mega-dropdown__panel--compact {
+  grid-template-columns: 205px 1fr;
+}
+
+.mega-tools-list {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
 .mega-dropdown__panel {
   display: grid;
   grid-template-columns: 225px 1fr;

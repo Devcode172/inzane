@@ -10,7 +10,7 @@ const CAPABILITY_CARDS = [
   {
     icon: <Code2 size={20} color="#fb2000" />,
     title: 'Web Engineering',
-    desc: 'Sub-second React, WordPress & Shopify builds engineered to convert paid traffic.',
+    desc: 'Sub-second Custom, WordPress & Shopify builds engineered to convert paid traffic.',
   },
   {
     icon: <Megaphone size={20} color="#fb2000" />,

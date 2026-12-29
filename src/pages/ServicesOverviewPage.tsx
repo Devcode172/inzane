@@ -5,6 +5,7 @@ import {
   ChevronRight,
   Code2,
   Film,
+  Mail,
   Megaphone,
   Palette,
   Search,
@@ -22,27 +23,29 @@ interface ServicesOverviewPageProps {
 
 const iconMap: Record<ServiceItem['iconKey'], React.ReactNode> = {
   web: <Code2 size={20} color="#fb2000" />,
-  meta: <Megaphone size={20} color="#fb2000" />,
-  google: <Search size={20} color="#fb2000" />,
+  ads: <Megaphone size={20} color="#fb2000" />,
+  email: <Mail size={20} color="#fb2000" />,
   ghl: <Workflow size={20} color="#fb2000" />,
   video: <Film size={20} color="#fb2000" />,
   design: <Palette size={20} color="#fb2000" />,
+  seo: <Search size={20} color="#fb2000" />,
 };
 
 const GROUPS = [
   { id: 'all', label: 'All Services' },
-  { id: 'acquisition', label: 'Paid Acquisition' },
-  { id: 'engineering', label: 'Web & Automation' },
+  { id: 'acquisition', label: 'Ads & SEO' },
+  { id: 'engineering', label: 'Web, Email & CRM' },
   { id: 'creative', label: 'Creative Studio' },
 ] as const;
 
 const SERVICE_GROUP_MAP: Record<string, 'acquisition' | 'engineering' | 'creative'> = {
   'web-dev': 'engineering',
-  'meta-ads': 'acquisition',
-  'google-ads': 'acquisition',
+  'paid-ads': 'acquisition',
+  'email-marketing': 'engineering',
   'ghl-automation': 'engineering',
   'video-editing': 'creative',
   'graphic-design': 'creative',
+  seo: 'acquisition',
 };
 
 const PIPELINE_STEPS = [
@@ -93,7 +96,7 @@ export const ServicesOverviewPage: React.FC<ServicesOverviewPageProps> = ({
             </nav>
 
             <h1 className="sp-hero-title">
-              Six Growth Disciplines.{' '}
+              Seven Growth Disciplines.{' '}
               <span className="sp-hero-title__accent">One Accountable Team.</span>
             </h1>
             <p className="sp-hero-sub">
@@ -243,7 +246,12 @@ export const ServicesOverviewPage: React.FC<ServicesOverviewPageProps> = ({
         </div>
       </section>
 
-      <DarkBanner onOpenProposal={() => onOpenProposal()} />
+      <DarkBanner
+        title="Not Sure Which Service to Start With?"
+        subtitle="Tell us where your leads or sales are slowing down. We will review your setup and recommend the exact mix of web, ads, CRM, SEO, or creative you actually need."
+        ctaText="Get a Free Audit"
+        onOpenProposal={() => onOpenProposal()}
+      />
     </div>
   );
 };

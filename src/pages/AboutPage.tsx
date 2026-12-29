@@ -46,7 +46,7 @@ const POD_ROLES = [
   {
     icon: <Code2 size={20} color="#fb2000" />,
     title: 'Web & CRO Engineers',
-    desc: 'Build fast React, Next.js, WordPress, and Shopify pages designed to turn paid clicks into qualified leads.',
+    desc: 'Build fast custom-coded, WordPress, and Shopify pages designed to turn paid clicks into qualified leads.',
   },
   {
     icon: <Megaphone size={20} color="#fb2000" />,
@@ -111,7 +111,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <p className="ab-hero-sub">
               We started inzane.marketing because too many growing businesses were stuck coordinating
               separate freelancers for websites, ads, CRM automation, and video editing. We put all
-              six disciplines under one roof so everything moves faster and converts better.
+              seven disciplines under one roof so everything moves faster and converts better.
             </p>
 
             <div className="ab-hero-actions">
@@ -132,7 +132,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <aside className="ab-snapshot" aria-label="Agency snapshot">
             <div className="ab-snapshot__grid">
               <div className="ab-snapshot__cell">
-                <strong>6</strong>
+                <strong>7</strong>
                 <span>Core growth disciplines in-house</span>
               </div>
               <div className="ab-snapshot__cell">
@@ -244,7 +244,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         </div>
       </section>
 
-      <DarkBanner onOpenProposal={() => onOpenProposal()} />
+      <DarkBanner
+        title="Ready to Work With One Accountable Team?"
+        subtitle="Stop juggling separate freelancers for your website, ads, and CRM. Partner with a team that owns the full journey from click to closed sale."
+        ctaText="Book a Strategy Call"
+        onOpenProposal={() => onOpenProposal()}
+      />
     </div>
   );
 };

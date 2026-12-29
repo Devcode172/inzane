@@ -263,9 +263,99 @@
 }
 
 .cp-phone-group {
-  display: grid;
-  grid-template-columns: 112px 1fr;
-  gap: 0.65rem;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 11px;
+  background-color: var(--color-surface);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+[data-theme='dark'] .cp-phone-group {
+  background-color: var(--color-bg);
+}
+
+.cp-phone-group:focus-within {
+  border-color: var(--color-accent);
+  background-color: var(--color-bg);
+  box-shadow: 0 0 0 3px rgba(251, 32, 0, 0.12);
+}
+
+.cp-select-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-right: 1px solid var(--color-border-strong);
+  background-color: transparent;
+  transition: background-color 0.2s;
+}
+
+[data-theme='dark'] .cp-select-box {
+  background-color: transparent;
+}
+
+.cp-select-box:hover {
+  background-color: rgba(18, 20, 23, 0.04);
+}
+
+[data-theme='dark'] .cp-select-box:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.cp-select-display {
+  padding: 0.9rem 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+
+.cp-select-iso {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.cp-select-dial {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.cp-select-chevron {
+  color: var(--color-muted);
+  flex-shrink: 0;
+}
+
+.cp-select-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  color: var(--color-dark);
+  background-color: var(--color-bg);
+}
+
+.cp-phone-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0.9rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-dark);
+  outline: none;
+}
+
+.cp-phone-input::placeholder {
+  color: var(--color-muted-light);
 }
 
 .cp-submit-row {
@@ -288,10 +378,6 @@
 }
 
 @media (max-width: 480px) {
-  .cp-phone-group {
-    grid-template-columns: 96px 1fr;
-  }
-
   .cp-submit-btn {
     width: 100%;
     min-width: 0;

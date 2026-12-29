@@ -141,7 +141,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
                   </p>
                   <p>
                     <strong>Phone / WhatsApp:</strong>{' '}
-                    <a href="tel:+923296672190">+92 329 667 2190</a>
+                    <a href="tel:+923067788910">+92 306 778 8910</a>
                   </p>
                 </div>
                 <button

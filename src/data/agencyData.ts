@@ -1,3 +1,9 @@
+export interface SubServiceItem {
+  title: string;
+  summary: string;
+  points: string[];
+}
+
 export interface ServiceItem {
   id: string;
   slug: string;
@@ -7,8 +13,9 @@ export interface ServiceItem {
   heroHeadline: string;
   heroSub: string;
   tags: string[];
-  iconKey: 'web' | 'meta' | 'google' | 'ghl' | 'video' | 'design';
+  iconKey: 'web' | 'ads' | 'email' | 'ghl' | 'video' | 'design' | 'seo';
   highlights: string[];
+  subServices: SubServiceItem[];
   deliverables: string[];
   process: { step: string; detail: string }[];
   metrics: { value: string; label: string }[];
@@ -95,30 +102,50 @@ export const PARTNER_BRANDS = [
   'Google Ads',
   'GoHighLevel',
   'WordPress',
-  'React & Next.js',
+  'Custom Code',
 ];
 
 export const SERVICES: ServiceItem[] = [
   {
     id: 'web-dev',
     slug: 'web-development',
-    title: 'Custom Web Development',
+    title: 'Web Development',
     shortTitle: 'Web Development',
     description:
-      'Turn visitors into paying customers with fast, custom-built websites and landing pages designed around real conversions.',
+      'Turn visitors into paying customers with fast, custom-built websites, WordPress builds, and Shopify stores designed around real conversions.',
     heroHeadline: 'Fast, Custom Websites Built to Convert Your Traffic',
     heroSub:
-      'Most websites look fine on a laptop and lose half their visitors on mobile. We build React, Next.js, Shopify, and custom WordPress sites that load fast, explain your offer clearly, and turn clicks into leads.',
-    tags: ['React & Next.js', 'WordPress', 'Shopify', 'CRO'],
+      'Most websites look fine on a laptop and lose half their visitors on mobile. We build custom-coded sites, WordPress builds, and Shopify stores that load fast, explain your offer clearly, and turn clicks into leads.',
+    tags: ['Custom', 'WordPress', 'Shopify'],
     iconKey: 'web',
     highlights: [
+      'Custom multi-language builds, clean WordPress sites, and high-converting Shopify stores',
       'Sub-second mobile load times so paid clicks do not bounce',
-      'Clear page structure that guides visitors straight to booking or buying',
-      'Clean CMS, eCommerce, and CRM integrations without bloated plugins',
+      'Clear page structure and CRM integrations built for real bookings and sales',
+    ],
+    subServices: [
+      {
+        title: 'Custom Web Development',
+        summary:
+          'Bespoke websites and web applications built from scratch in modern languages and frameworks for speed, flexibility, and scale.',
+        points: ['Custom UI components and animations', 'API, CRM, and payment integrations', '98+ Lighthouse performance scores'],
+      },
+      {
+        title: 'WordPress Web Development',
+        summary:
+          'Clean, easy-to-manage WordPress websites built without bloated page builders or slow third-party plugins.',
+        points: ['Custom themes and Elementor/Gutenberg setups', 'Hardened security and caching setup', 'Simple editing for your internal team'],
+      },
+      {
+        title: 'Shopify Store Development',
+        summary:
+          'Conversion-focused Shopify storefronts engineered to increase average order value and mobile checkout completion.',
+        points: ['High-converting product and collection pages', 'Upsell drawers, bundles, and app setup', 'Clean Liquid customization and pixel tracking'],
+      },
     ],
     deliverables: [
       'Custom Figma wireframes and mobile-first UI design',
-      'Production build in React, Next.js, WordPress, or Shopify',
+      'Production build in Custom Code, WordPress, or Shopify',
       'Technical SEO setup, schema markup, and speed optimization',
       'GA4, Google Tag Manager, and ad pixel tracking installation',
     ],
@@ -135,33 +162,59 @@ export const SERVICES: ServiceItem[] = [
     ],
   },
   {
-    id: 'meta-ads',
-    slug: 'meta-ads',
-    title: 'Meta Ads Management',
-    shortTitle: 'Meta Ads',
+    id: 'paid-ads',
+    slug: 'paid-ad-marketing',
+    title: 'Paid Ads Marketing',
+    shortTitle: 'Paid Ads Marketing',
     description:
-      'Run profitable Facebook and Instagram campaigns backed by weekly creative testing, clean CAPI tracking, and strict ROAS discipline.',
-    heroHeadline: 'Facebook & Instagram Ads Built Around Real Profit, Not Vanity Clicks',
+      'Scale profitably across Facebook, Instagram, TikTok, and Google Ads with weekly creative testing, clean tracking, and strict ROAS discipline.',
+    heroHeadline: 'Multi-Channel Paid Ads Built Around Real Profit, Not Vanity Clicks',
     heroSub:
-      'Winning on Meta comes down to two things: reliable tracking and fresh creative. We set up server-side CAPI, test new hooks and angles every week, and scale the ads that actually bring in paying customers.',
-    tags: ['Facebook & IG', 'CAPI Tracking', 'Creative Testing'],
-    iconKey: 'meta',
+      'Winning on paid media comes down to reliable tracking and fresh creative. We manage Facebook Ads, Instagram Ads, TikTok Ads, and Google Ads together, testing new hooks every week and scaling what brings in real buyers.',
+    tags: ['Facebook Ads', 'Instagram Ads', 'TikTok Ads', 'Google Ads'],
+    iconKey: 'ads',
     highlights: [
-      'Server-side CAPI tracking so Meta optimizes for real purchases and leads',
-      'Weekly creative sprints to replace fatigued ads before CPA climbs',
-      'Structured retargeting that brings warm visitors back to close',
+      'Full-funnel campaigns across Facebook, Instagram, TikTok, and Google Ads',
+      'Server-side tracking and negative-keyword control to stop wasted budget',
+      'Weekly creative testing sprints so ad fatigue never drives up your CPA',
+    ],
+    subServices: [
+      {
+        title: 'Facebook Ads',
+        summary:
+          'Full-funnel Facebook acquisition and retargeting campaigns backed by server-side CAPI tracking.',
+        points: ['Broad & lookalike scaling structures', 'Lead forms and conversion-optimized landing flows', 'Daily CPA and ROAS budget management'],
+      },
+      {
+        title: 'Instagram Ads',
+        summary:
+          'Mobile-first Reels, Stories, and carousel ads designed to capture cold attention and drive direct actions.',
+        points: ['Native vertical 9:16 creative formats', 'Creator & UGC-style ad placements', 'Warm audience retargeting sequences'],
+      },
+      {
+        title: 'TikTok Ads',
+        summary:
+          'Fast-paced video ad campaigns and Spark Ads built around 3-second hooks and trend-native storytelling.',
+        points: ['Rapid hook and angle split testing', 'TikTok Pixel and Events API setup', 'Low-CPM top-of-funnel scaling'],
+      },
+      {
+        title: 'Google Ads',
+        summary:
+          'Capture high-intent buyers actively searching for your offer across Search, Shopping, and Performance Max.',
+        points: ['Tight keyword & negative-list control', 'Google Merchant Center & Shopping feeds', 'Offline CRM conversion sync'],
+      },
     ],
     deliverables: [
-      'Full ad account cleanup and simplified campaign structure',
-      'Meta Conversions API (CAPI) and domain event verification',
+      'Multi-platform campaign architecture across Meta, TikTok, and Google',
+      'Server-side CAPI, Enhanced Conversions, and pixel verification',
       'Weekly testing of new ad hooks, copy angles, and formats',
       'Clear weekly reporting on ROAS, CPA, and real revenue',
     ],
     process: [
       { step: '01. Tracking & Audit', detail: 'We fix pixel and CAPI gaps and review what worked or wasted budget in the past.' },
-      { step: '02. Creative Testing', detail: 'We launch structured batches of video hooks and static ads to find winners.' },
+      { step: '02. Creative & Intent Setup', detail: 'We launch high-intent Google Search alongside Meta and TikTok creative batches.' },
       { step: '03. Controlled Scaling', detail: 'We move winning ads into scaling budgets while watching CPA and margin daily.' },
-      { step: '04. Retargeting & LTV', detail: 'We build follow-up campaigns to convert cart abandoners and repeat buyers.' },
+      { step: '04. Retargeting & LTV', detail: 'We build follow-up campaigns to convert warm visitors and repeat buyers.' },
     ],
     metrics: [
       { value: '3.8x', label: 'Avg. Blended ROAS' },
@@ -170,38 +223,58 @@ export const SERVICES: ServiceItem[] = [
     ],
   },
   {
-    id: 'google-ads',
-    slug: 'google-ads',
-    title: 'Google Ads & Search',
-    shortTitle: 'Google Ads',
+    id: 'email-marketing',
+    slug: 'email-marketing',
+    title: 'Email Marketing',
+    shortTitle: 'Email Marketing',
     description:
-      'Show up in front of buyers actively searching for what you sell, while cutting out irrelevant clicks and wasted budget.',
-    heroHeadline: 'Capture Ready-to-Buy Customers at the Exact Moment They Search',
+      'Turn one-time visitors and subscribers into repeat customers with automated Klaviyo flows, clean segmentation, and high-converting campaigns.',
+    heroHeadline: 'Automated Email Flows & Campaigns That Generate Repeat Revenue',
     heroSub:
-      'Search and Shopping traffic is high-intent, but it is also easy to waste money on broad keywords. We build tight campaigns, prune bad search terms daily, and connect conversions directly to your CRM.',
-    tags: ['Search', 'Shopping', 'PMax'],
-    iconKey: 'google',
+      'Acquiring a customer once is expensive; keeping them buying is where margin lives. We set up Klaviyo, Mailchimp, ActiveCampaign, and Brevo with welcome, abandoned cart, and win-back flows that run on autopilot.',
+    tags: ['Klaviyo', 'Mailchimp', 'ActiveCampaign', 'Brevo'],
+    iconKey: 'email',
     highlights: [
-      'Tight keyword control and negative lists that stop budget leaks',
-      'Clean Google Shopping and Merchant Center feeds for eCommerce',
-      'Offline conversion sync so Google bids on qualified leads, not spam',
+      'Automated Klaviyo flows for welcome series, abandoned carts, and post-purchase',
+      'Smart list segmentation and deliverability setup so emails land in the primary inbox',
+      'Weekly promotional campaigns with sharp copy and mobile-first email design',
+    ],
+    subServices: [
+      {
+        title: 'Klaviyo Email Marketing',
+        summary:
+          'Revenue-generating eCommerce flows and predictive customer segmentation built specifically inside Klaviyo.',
+        points: ['Welcome, Browse & Cart Abandonment flows', 'Post-purchase upsells and win-back series', 'Deep Shopify & WooCommerce event sync'],
+      },
+      {
+        title: 'Mailchimp & Brevo Campaigns',
+        summary:
+          'Clean newsletter systems, promotional calendars, and list-hygiene setups for growing brands.',
+        points: ['Custom mobile-friendly email templates', 'SPF, DKIM, and DMARC deliverability setup', 'A/B tested subject lines and send times'],
+      },
+      {
+        title: 'ActiveCampaign Automation',
+        summary:
+          'Behavior-triggered B2B and service email sequences synced directly with your sales pipeline.',
+        points: ['Lead scoring and tag-based routing', 'Automated appointment and follow-up drips', 'CRM deal-stage trigger integrations'],
+      },
     ],
     deliverables: [
-      'High-intent Search and competitor campaign architecture',
-      'Ongoing negative-keyword management to block junk traffic',
-      'Google Merchant Center and Shopping feed optimization',
-      'Enhanced Conversions and CRM deal-stage tracking',
+      'Klaviyo or ESP account setup, domain authentication (SPF/DKIM/DMARC)',
+      'Core lifecycle flows: Welcome, Browse/Cart Abandonment, and Win-Back',
+      'Custom email templates, subject-line testing, and copywriting',
+      'Monthly revenue attribution and list health reporting',
     ],
     process: [
-      { step: '01. Search Term Audit', detail: 'We map commercial keywords your buyers actually use and cut wasted spend.' },
-      { step: '02. Account Build', detail: 'We structure Search, Shopping, and Performance Max with clean asset groups.' },
-      { step: '03. Landing Page Match', detail: 'We align ad copy directly with dedicated landing pages for higher Quality Scores.' },
-      { step: '04. Daily Bid Tuning', detail: 'We review search terms, adjust bids, and refine targeting around real CPA.' },
+      { step: '01. List & Deliverability Audit', detail: 'We clean inactive contacts, verify sending domains, and check inbox placement.' },
+      { step: '02. Core Flow Architecture', detail: 'We build automated revenue flows triggered by real browsing and buying behavior.' },
+      { step: '03. Campaign Calendar', detail: 'We design and send segmented weekly campaigns aligned with your offers.' },
+      { step: '04. Split Testing', detail: 'We test subject lines, send times, and layouts to grow open and click rates.' },
     ],
     metrics: [
-      { value: '4.8x', label: 'Qualified Pipeline' },
-      { value: '-38%', label: 'Wasted Spend Cut' },
-      { value: '24/7', label: 'Live Attribution' },
+      { value: '35%+', label: 'Flow Revenue Share' },
+      { value: '42%', label: 'Avg. Open Rate' },
+      { value: '24/7', label: 'Automated Flows' },
     ],
   },
   {
@@ -220,6 +293,26 @@ export const SERVICES: ServiceItem[] = [
       'Instant SMS and WhatsApp replies within 90 seconds of form submission',
       'Custom sales pipelines, missed-call text back, and automated reminders',
       'Full visibility from first ad click to closed deal inside one dashboard',
+    ],
+    subServices: [
+      {
+        title: 'Sales Pipelines & Lead Routing',
+        summary:
+          'Custom GoHighLevel deal stages and automated lead assignment so your team always knows who to call next.',
+        points: ['Multi-stage visual sales pipelines', 'Round-robin rep assignment rules', 'Source-to-close revenue attribution'],
+      },
+      {
+        title: 'SMS, WhatsApp & Email Workflows',
+        summary:
+          'Instant multi-channel follow-up sequences that engage new leads in under 90 seconds.',
+        points: ['Sub-90s automated SMS & WhatsApp replies', 'Missed-call text back automation', 'Long-term nurture for cold leads'],
+      },
+      {
+        title: 'Funnels & Calendar Booking',
+        summary:
+          'Friction-free qualification forms and smart booking calendars that reduce no-shows.',
+        points: ['Two-step lead qualification funnels', 'Automated SMS/email appointment reminders', 'Reschedule and no-show recovery flows'],
+      },
     ],
     deliverables: [
       'Custom GoHighLevel sub-account, stages, and pipeline setup',
@@ -256,6 +349,26 @@ export const SERVICES: ServiceItem[] = [
       'Tight pacing, clean captions, and sound design built for mobile feeds',
       'Ready-to-run 9:16, 4:5, and 16:9 exports delivered on a 48-hour cycle',
     ],
+    subServices: [
+      {
+        title: 'UGC & Direct-Response Ads',
+        summary:
+          'Creator clips and product demos edited into structured problem-solution ads that convert cold traffic.',
+        points: ['Problem, proof, and CTA pacing structure', 'B-roll, product overlays, and motion callouts', 'Built for Meta, TikTok, and YouTube'],
+      },
+      {
+        title: 'Reels, Shorts & Short-Form',
+        summary:
+          'High-retention vertical edits with clean subtitles, sound effects, and dynamic visual rhythm.',
+        points: ['Custom kinetic captions and typography', 'SFX mixing and music pacing', 'Platform-native 9:16 and 4:5 ratios'],
+      },
+      {
+        title: '3-Second Hook Variations',
+        summary:
+          'Multiple opening visual and audio hooks per video so media buyers can split-test without reshooting.',
+        points: ['3 to 5 scroll-stopping intro variants', 'Pattern interrupts in the first 2 seconds', '48-hour turnaround for creative sprints'],
+      },
+    ],
     deliverables: [
       'Multiple 3-second visual and audio hook variations per concept',
       'Direct-response UGC, Reels, and product explainer edits',
@@ -270,7 +383,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     metrics: [
       { value: '38%', label: 'Avg. Thumbstop Rate' },
-      { value: '3–5x', label: 'Hook Variants / Ad' },
+      { value: '3-5x', label: 'Hook Variants / Ad' },
       { value: '48h', label: 'Sprint Turnaround' },
     ],
   },
@@ -291,6 +404,26 @@ export const SERVICES: ServiceItem[] = [
       'Consistent brand guidelines, typography, and Figma UI systems',
       'Fast 48-hour creative batches for launches, decks, and social feeds',
     ],
+    subServices: [
+      {
+        title: 'Static & Carousel Ad Creatives',
+        summary:
+          'Direct-response static graphics and swipeable carousels engineered to earn higher click-through rates.',
+        points: ['Us-vs-them, benefit, and testimonial layouts', 'Formatted for Feed, Stories, and Display', 'Fast weekly creative iteration batches'],
+      },
+      {
+        title: 'Brand Identity Systems',
+        summary:
+          'Cohesive visual identities that make your business look credible and memorable at first glance.',
+        points: ['Logo marks, wordmarks, and color systems', 'Typography hierarchy and brand guidelines', 'Social kits, pitch decks, and packaging'],
+      },
+      {
+        title: 'UI/UX Design in Figma',
+        summary:
+          'Clean, conversion-focused website and landing page interfaces designed before a single line of code is written.',
+        points: ['Desktop and mobile responsive layouts', 'Reusable Figma component libraries', 'Developer-ready design handoff'],
+      },
+    ],
     deliverables: [
       'Static and carousel performance ad creative packs',
       'Logo systems, color palettes, and brand style guides',
@@ -307,6 +440,61 @@ export const SERVICES: ServiceItem[] = [
       { value: '+64%', label: 'Avg. Ad CTR Lift' },
       { value: '100%', label: 'Figma Source Files' },
       { value: '48h', label: 'Creative Batches' },
+    ],
+  },
+  {
+    id: 'seo',
+    slug: 'seo',
+    title: 'SEO',
+    shortTitle: 'SEO',
+    description:
+      'Rank higher for the keywords your buyers actually search through clean keyword research, technical speed optimization, and high-authority guest posting.',
+    heroHeadline: 'Rank Higher & Capture Organic Buyers With Technical & Authority SEO',
+    heroSub:
+      'Sustainable organic traffic comes from getting the fundamentals right: targeting commercial keywords with real buyer intent, making your site fast for Google and users, and earning authoritative backlinks through quality guest posting.',
+    tags: ['Guest Posting', 'Speed Optimization', 'Keyword Research'],
+    iconKey: 'seo',
+    highlights: [
+      'Buyer-intent keyword research and content mapping for service and product pages',
+      'Technical speed optimization and Core Web Vitals tuning for higher rankings',
+      'White-hat guest posting and niche outreach on real, high-authority sites',
+    ],
+    subServices: [
+      {
+        title: 'Guest Posting & Authority Links',
+        summary:
+          'Editorial backlink placements on real, vetted industry websites to build domain authority and referral traffic.',
+        points: ['Manual outreach on niche-relevant sites', 'Original, human-written editorial articles', 'Clean anchor text and authority growth'],
+      },
+      {
+        title: 'Speed Optimization',
+        summary:
+          'Technical Core Web Vitals optimization so your pages load fast for both Google crawlers and mobile visitors.',
+        points: ['LCP, CLS, and INP performance tuning', 'Image, script, and caching optimization', '95+ mobile & desktop speed targets'],
+      },
+      {
+        title: 'Keyword Research & On-Page SEO',
+        summary:
+          'Data-backed keyword mapping and on-page structure that targets searches with real buying intent.',
+        points: ['Commercial & competitor gap research', 'Title tags, H1-H3 hierarchy, and schema', 'Internal linking and content optimization'],
+      },
+    ],
+    deliverables: [
+      'Comprehensive keyword research and competitor gap roadmap',
+      'On-page SEO, schema markup, and internal linking architecture',
+      'Core Web Vitals and page-speed optimization across mobile and desktop',
+      'Authority guest posting placements and monthly ranking reports',
+    ],
+    process: [
+      { step: '01. Keyword & Site Audit', detail: 'We uncover high-intent search terms and fix crawl, index, and speed issues.' },
+      { step: '02. On-Page & Speed Fixes', detail: 'We optimize headings, metadata, schema, and Core Web Vitals load times.' },
+      { step: '03. Authority Guest Posting', detail: 'We secure editorial placements on relevant, vetted websites in your niche.' },
+      { step: '04. Rank & Traffic Tracking', detail: 'We monitor keyword movement, organic leads, and page conversions monthly.' },
+    ],
+    metrics: [
+      { value: 'Top 3', label: 'Target Rankings' },
+      { value: '+185%', label: 'Avg. Organic Lift' },
+      { value: '95+', label: 'Mobile Speed Score' },
     ],
   },
 ];
@@ -477,7 +665,7 @@ export const TECH_STACK_ROW_1 = [
   'Google Ads',
   'GoHighLevel',
   'WordPress',
-  'React & Next.js',
+  'Custom Code',
   'Google Analytics 4',
   'Elementor Pro',
   'Google Tag Manager',
@@ -614,7 +802,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'Can you integrate GoHighLevel with our existing website and ad accounts?',
     answer:
-      'Yes. We connect your current WordPress, Shopify, or React site, along with Meta Lead Forms and Google Ads, directly into GoHighLevel so every inquiry triggers instant SMS/WhatsApp follow-ups and calendar booking.',
+      'Yes. We connect your current WordPress, Shopify, or custom website, along with Meta Lead Forms and Google Ads, directly into GoHighLevel so every inquiry triggers instant SMS/WhatsApp follow-ups and calendar booking.',
   },
   {
     question: 'Do you produce the video ads and graphic creatives yourselves?',

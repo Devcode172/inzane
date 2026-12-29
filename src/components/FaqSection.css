@@ -103,23 +103,29 @@
 }
 
 .faq-card__icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  color: var(--color-dark);
+  color: var(--color-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.25s ease;
+}
+
+.faq-card__trigger:hover .faq-card__icon {
+  color: var(--color-dark);
+  border-color: var(--color-border-strong);
 }
 
 .faq-card--open .faq-card__icon {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-  color: #ffffff;
+  background-color: var(--color-accent-soft);
+  border-color: rgba(251, 32, 0, 0.28);
+  color: var(--color-accent);
+  transform: rotate(180deg);
 }
 
 .faq-card__answer {

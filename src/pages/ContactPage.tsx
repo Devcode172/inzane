@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Clock,
   Mail,
@@ -10,6 +11,8 @@ import {
   ShieldCheck,
   Users,
 } from 'lucide-react';
+import { COUNTRY_CODES } from '../data/countryCodes';
+import { SERVICES } from '../data/agencyData';
 import './Pages.css';
 import './ContactPage.css';
 
@@ -18,14 +21,7 @@ interface ContactPageProps {
   onNavigateRoute: (path: string) => void;
 }
 
-const SERVICE_OPTIONS = [
-  'Web Development',
-  'Meta Ads',
-  'Google Ads',
-  'GoHighLevel CRM',
-  'Video Editing',
-  'Graphic Design',
-];
+const SERVICE_OPTIONS = SERVICES.map((s) => s.shortTitle);
 
 const TIMELINE_OPTIONS = [
   'Ready to start this week',
@@ -41,8 +37,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const [timeline, setTimeline] = useState<string>('Ready to start this week');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [countryCode, setCountryCode] = useState('+92');
+  const [countryIso, setCountryIso] = useState('PK');
   const [phone, setPhone] = useState('');
+
+  const selectedCountry =
+    COUNTRY_CODES.find((c) => c.iso === countryIso) ??
+    COUNTRY_CODES.find((c) => c.iso === 'PK')!;
   const [website, setWebsite] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -91,13 +91,18 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </p>
 
           <div className="cp-channels">
-            <a href="tel:+923296672190" className="cp-channel-card">
+            <a
+              href="https://wa.me/923067788910"
+              target="_blank"
+              rel="noreferrer"
+              className="cp-channel-card"
+            >
               <span className="cp-channel-card__icon" aria-hidden="true">
                 <Phone size={19} />
               </span>
               <div>
                 <span className="cp-channel-card__label">Call or WhatsApp</span>
-                <span className="cp-channel-card__value">+92 329 667 2190</span>
+                <span className="cp-channel-card__value">+92 306 778 8910</span>
               </div>
             </a>
 
@@ -241,23 +246,30 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         Phone / WhatsApp
                       </label>
                       <div className="cp-phone-group">
-                        <select
-                          aria-label="Country code"
-                          className="cp-select"
-                          value={countryCode}
-                          onChange={(e) => setCountryCode(e.target.value)}
-                        >
-                          <option value="+92">PK +92</option>
-                          <option value="+1">US +1</option>
-                          <option value="+44">UK +44</option>
-                          <option value="+971">AE +971</option>
-                          <option value="+61">AU +61</option>
-                        </select>
+                        <div className="cp-select-box">
+                          <span className="cp-select-display" aria-hidden="true">
+                            <span className="cp-select-iso">{selectedCountry.iso}</span>
+                            <strong className="cp-select-dial">{selectedCountry.dial}</strong>
+                            <ChevronDown size={14} className="cp-select-chevron" />
+                          </span>
+                          <select
+                            aria-label="Country code"
+                            className="cp-select-native"
+                            value={countryIso}
+                            onChange={(e) => setCountryIso(e.target.value)}
+                          >
+                            {COUNTRY_CODES.map((c) => (
+                              <option key={c.iso} value={c.iso}>
+                                {c.name} ({c.dial})
+                              </option>
+                            ))}
+                          </select>
+                        </div>
                         <input
                           id="cp-phone"
                           type="tel"
-                          className="cp-input"
-                          placeholder="329 667 2190"
+                          className="cp-phone-input"
+                          placeholder="300 123 4567"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                         />

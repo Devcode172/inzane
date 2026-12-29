@@ -105,7 +105,12 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
       </section>
 
       <CaseStudies onSelectCase={onSelectCase} />
-      <DarkBanner onOpenProposal={() => onOpenProposal()} />
+      <DarkBanner
+        title="Want Results Like These for Your Business?"
+        subtitle="Every project above started with fixing broken tracking, slow pages, or missed follow-ups. Let’s map out what that looks like for your brand."
+        ctaText="Start Your Project"
+        onOpenProposal={() => onOpenProposal()}
+      />
     </div>
   );
 };

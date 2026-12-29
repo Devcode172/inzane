@@ -25,7 +25,7 @@ const ROW_1_TOOLS: ToolItem[] = [
   { name: 'Meta Ads', category: 'Paid Social', icon: <Megaphone size={17} color="#fb2000" /> },
   { name: 'Google Ads', category: 'Search & PMax', icon: <Search size={17} color="#fb2000" /> },
   { name: 'GoHighLevel', category: 'CRM & Pipelines', icon: <Workflow size={17} color="#fb2000" /> },
-  { name: 'React & Next.js', category: 'Web Engineering', icon: <Code2 size={17} color="#fb2000" /> },
+  { name: 'Custom Code', category: 'Web Engineering', icon: <Code2 size={17} color="#fb2000" /> },
   { name: 'WordPress', category: 'CMS & Speed', icon: <Layers size={17} color="#fb2000" /> },
   { name: 'Google Analytics 4', category: 'Attribution', icon: <BarChart3 size={17} color="#fb2000" /> },
   { name: 'Google Tag Manager', category: 'Tracking', icon: <Cpu size={17} color="#fb2000" /> },
@@ -50,7 +50,7 @@ const STACK_GROUPS = [
   },
   {
     title: 'Web & CRM Automation',
-    desc: 'React, Next.js, WordPress, Shopify & GoHighLevel connected for sub-90s lead routing.',
+    desc: 'Custom websites, WordPress, Shopify & GoHighLevel connected for sub-90s lead routing.',
   },
   {
     title: 'Creative & Design Suite',

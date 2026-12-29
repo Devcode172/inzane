@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Minus, Plus } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { FAQS } from '../data/agencyData';
 import './FaqSection.css';
 
@@ -48,7 +48,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenProposal }) => {
                 >
                   <span className="faq-card__question">{item.question}</span>
                   <span className="faq-card__icon" aria-hidden="true">
-                    {isOpen ? <Minus size={16} /> : <Plus size={16} />}
+                    <ChevronDown size={17} strokeWidth={2.2} />
                   </span>
                 </button>
                 {isOpen && <p className="faq-card__answer">{item.answer}</p>}

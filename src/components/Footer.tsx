@@ -12,7 +12,7 @@ const SOCIAL_LINKS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com' },
   { label: 'Instagram', href: 'https://www.instagram.com' },
   { label: 'Facebook', href: 'https://www.facebook.com' },
-  { label: 'WhatsApp', href: 'https://wa.me/923296672190' },
+  { label: 'WhatsApp', href: 'https://wa.me/923067788910' },
   { label: 'X (Twitter)', href: 'https://x.com' },
 ];
 
@@ -72,9 +72,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateRoute }) => {
                 <Mail size={15} color="#fb2000" />
                 <span>hello@inzane.marketing</span>
               </a>
-              <a href="tel:+923296672190" className="footer-contact-pill">
+              <a href="tel:+923067788910" className="footer-contact-pill">
                 <Phone size={15} color="#fb2000" />
-                <span>+92 329 667 2190</span>
+                <span>+92 306 778 8910</span>
               </a>
               <div className="footer-contact-pill">
                 <MapPin size={15} color="#fb2000" />
@@ -119,8 +119,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateRoute }) => {
                   </button>
                 </li>
                 <li>
+                  <button type="button" onClick={() => onNavigateRoute('/roi-calculator')}>
+                    ROI Calculator
+                  </button>
+                </li>
+                <li>
                   <button type="button" onClick={() => onNavigateRoute('/about-us')}>
                     About Us
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onClick={() => onNavigateRoute('/our-team')}>
+                    Our Team
                   </button>
                 </li>
                 <li>
