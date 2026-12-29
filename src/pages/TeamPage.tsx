@@ -193,9 +193,11 @@ export const TeamPage: React.FC<TeamPageProps> = ({
                   >
                     <img
                       src="/upwork-logo.png"
-                      alt=""
+                      alt={`${member.name} Upwork profile`}
                       width={34}
                       height={34}
+                      loading="lazy"
+                      decoding="async"
                       className="tm-card__upwork-img"
                     />
                   </a>

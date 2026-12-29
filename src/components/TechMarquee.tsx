@@ -75,43 +75,41 @@ export const TechMarquee: React.FC = () => {
             creative production, integrated into one seamless pipeline.
           </p>
         </div>
-      </div>
 
-      <div className="tools-stage" aria-label="Marketing and development technology stack">
-        <div className="tools-marquee-row">
-          <div className="tools-track tools-track--left">
-            {[...ROW_1_TOOLS, ...ROW_1_TOOLS].map((tool, idx) => (
-              <div key={`r1-${idx}`} className="tool-card">
-                <span className="tool-card__icon" aria-hidden="true">
-                  {tool.icon}
-                </span>
-                <div className="tool-card__meta">
-                  <span className="tool-card__name">{tool.name}</span>
-                  <span className="tool-card__cat">{tool.category}</span>
+        <div className="tools-stage" aria-label="Marketing and development technology stack">
+          <div className="tools-marquee-row">
+            <div className="tools-track tools-track--left">
+              {[...ROW_1_TOOLS, ...ROW_1_TOOLS].map((tool, idx) => (
+                <div key={`r1-${idx}`} className="tool-card">
+                  <span className="tool-card__icon" aria-hidden="true">
+                    {tool.icon}
+                  </span>
+                  <div className="tool-card__meta">
+                    <span className="tool-card__name">{tool.name}</span>
+                    <span className="tool-card__cat">{tool.category}</span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+          </div>
+
+          <div className="tools-marquee-row">
+            <div className="tools-track tools-track--right">
+              {[...ROW_2_TOOLS, ...ROW_2_TOOLS].map((tool, idx) => (
+                <div key={`r2-${idx}`} className="tool-card tool-card--alt">
+                  <span className="tool-card__icon tool-card__icon--alt" aria-hidden="true">
+                    {tool.icon}
+                  </span>
+                  <div className="tool-card__meta">
+                    <span className="tool-card__name">{tool.name}</span>
+                    <span className="tool-card__cat">{tool.category}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="tools-marquee-row">
-          <div className="tools-track tools-track--right">
-            {[...ROW_2_TOOLS, ...ROW_2_TOOLS].map((tool, idx) => (
-              <div key={`r2-${idx}`} className="tool-card tool-card--alt">
-                <span className="tool-card__icon tool-card__icon--alt" aria-hidden="true">
-                  {tool.icon}
-                </span>
-                <div className="tool-card__meta">
-                  <span className="tool-card__name">{tool.name}</span>
-                  <span className="tool-card__cat">{tool.category}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="container">
         <div className="tools-groups">
           {STACK_GROUPS.map((group) => (
             <div key={group.title} className="tools-group-card">

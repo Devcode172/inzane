@@ -8,10 +8,20 @@ interface PreloaderProps {
 export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
-  const [isDone, setIsDone] = useState(false);
+  const [isDone, setIsDone] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const seen = window.sessionStorage.getItem('inzane-preloaded') === '1';
+    return reduced || seen;
+  });
 
   useEffect(() => {
-    const duration = 1850;
+    if (isDone) {
+      onComplete?.();
+      return;
+    }
+
+    const duration = 550;
     let startTime: number | null = null;
     let rafId = 0;
 
@@ -27,19 +37,20 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
       if (raw < 1) {
         rafId = requestAnimationFrame(tick);
       } else {
+        window.sessionStorage.setItem('inzane-preloaded', '1');
         setTimeout(() => {
           setIsExiting(true);
           setTimeout(() => {
             setIsDone(true);
             onComplete?.();
-          }, 650);
-        }, 320);
+          }, 300);
+        }, 80);
       }
     };
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [onComplete]);
+  }, [isDone, onComplete]);
 
   if (isDone) return null;
 

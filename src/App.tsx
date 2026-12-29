@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
-import { CaseStudyItem, SERVICES, ServiceItem } from './data/agencyData';
+import { CaseStudyItem, FAQS, SERVICES, ServiceItem } from './data/agencyData';
 import { Preloader } from './components/Preloader';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -16,15 +16,34 @@ import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { DetailModal } from './components/DetailModal';
 import { ScrollToTop } from './components/ScrollToTop';
-import { ServicesOverviewPage } from './pages/ServicesOverviewPage';
-import { ServiceDetailPage } from './pages/ServiceDetailPage';
-import { AboutPage } from './pages/AboutPage';
-import { TeamPage } from './pages/TeamPage';
-import { PortfolioPage } from './pages/PortfolioPage';
-import { ContactPage } from './pages/ContactPage';
-import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
-import { TermsPage } from './pages/TermsPage';
-import { RoiCalculatorPage } from './pages/RoiCalculatorPage';
+
+const ServicesOverviewPage = lazy(() =>
+  import('./pages/ServicesOverviewPage').then((m) => ({ default: m.ServicesOverviewPage }))
+);
+const ServiceDetailPage = lazy(() =>
+  import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const TeamPage = lazy(() =>
+  import('./pages/TeamPage').then((m) => ({ default: m.TeamPage }))
+);
+const PortfolioPage = lazy(() =>
+  import('./pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+const TermsPage = lazy(() =>
+  import('./pages/TermsPage').then((m) => ({ default: m.TermsPage }))
+);
+const RoiCalculatorPage = lazy(() =>
+  import('./pages/RoiCalculatorPage').then((m) => ({ default: m.RoiCalculatorPage }))
+);
 
 const normalizePath = (rawPath: string) => {
   const cleaned = rawPath.replace(/\/+$/, '');
@@ -128,51 +147,128 @@ export function App() {
     : undefined;
 
   useEffect(() => {
-    const seoMap: Record<string, { title: string; desc: string }> = {
+    const seoMap: Record<string, { title: string; desc: string; keywords: string; label?: string }> = {
       '/': {
-        title: 'inzane.marketing | Performance Marketing & Digital Growth Agency',
-        desc: 'Sub-second web engineering, profit-driven Meta & Google Ads, automated GoHighLevel pipelines, and creative production under one roof.',
+        title: 'inzane.marketing | Performance Marketing & Web Development Agency',
+        desc: 'Full-stack digital growth agency for custom, WordPress & Shopify web development, Meta & Google Ads, Email Marketing, GoHighLevel CRM, SEO, and video production.',
+        keywords:
+          'performance marketing and web development agency, gohighlevel automation and paid ads agency, full stack digital growth agency, custom website and paid ads agency',
       },
       '/services': {
-        title: 'Services | inzane.marketing',
-        desc: 'Explore Web Development, Paid Ads Marketing, Email Marketing, GoHighLevel CRM automation, Video Editing, Graphic Design, and SEO by inzane.marketing.',
+        title: 'Digital Marketing & Web Services | inzane.marketing',
+        desc: 'Explore 7 core growth services: Web Development, Paid Ads Marketing, Email Marketing, GoHighLevel CRM, Video Editing, Graphic Design, and SEO.',
+        keywords:
+          'digital marketing and web development services, paid ads and crm automation agency, wordpress shopify and seo agency, full service growth marketing',
+        label: 'Services',
+      },
+      '/services/web-development': {
+        title: 'Custom, WordPress & Shopify Web Development | inzane.marketing',
+        desc: 'Fast, conversion-focused websites built in custom code, WordPress, and Shopify. Engineered for speed, mobile UX, SEO, and lead generation.',
+        keywords:
+          'custom wordpress and shopify web development, high converting landing page development, fast custom coded website for businesses, ecommerce shopify store development agency',
+        label: 'Web Development',
+      },
+      '/services/paid-ad-marketing': {
+        title: 'Paid Ads Marketing (Meta, TikTok & Google Ads) | inzane.marketing',
+        desc: 'Profit-driven Facebook Ads, Instagram Ads, TikTok Ads, and Google Ads management with server-side CAPI tracking and creative testing.',
+        keywords:
+          'facebook instagram tiktok and google ads agency, meta ads management with capi tracking, high roas paid ads marketing agency, performance media buying agency',
+        label: 'Paid Ads Marketing',
+      },
+      '/services/email-marketing': {
+        title: 'Email Marketing & Klaviyo Retention Flows | inzane.marketing',
+        desc: 'Automated Klaviyo email marketing, abandoned cart recovery, welcome sequences, and segmented campaigns that turn subscribers into repeat buyers.',
+        keywords:
+          'klaviyo email marketing agency for ecommerce, automated email flows and cart recovery, retention email marketing specialist, klaviyo welcome and winback sequences',
+        label: 'Email Marketing',
+      },
+      '/services/gohighlevel': {
+        title: 'GoHighLevel CRM & Funnel Automation Experts | inzane.marketing',
+        desc: 'Complete GoHighLevel setup, automated SMS and WhatsApp follow-ups, booking calendars, and sales pipelines built for sub-90s lead response.',
+        keywords:
+          'gohighlevel crm setup and automation expert, gohighlevel funnel and whatsapp automation, gohighlevel lead follow up pipelines, ghl agency automation',
+        label: 'GoHighLevel Automation',
+      },
+      '/services/video-editing': {
+        title: 'Performance Video Editing & Ad Creatives | inzane.marketing',
+        desc: 'Scroll-stopping ad video editing, Reels, TikTok hooks, and UGC edits designed to boost watch time and lower cost per acquisition.',
+        keywords:
+          'performance video editing for meta and tiktok ads, ugc ad video editor for ecommerce, short form reels ad editing service, video ad creative production',
+        label: 'Video Editing',
+      },
+      '/services/graphic-design': {
+        title: 'Graphic Design & Ad Creative Production | inzane.marketing',
+        desc: 'High-converting static ad creatives, brand identity systems, social media visuals, and landing page graphics built for modern brands.',
+        keywords:
+          'static ad creative design for facebook ads, conversion focused brand and ad design, social media ad graphic designer, ecommerce ad creative design',
+        label: 'Graphic Design',
+      },
+      '/services/seo': {
+        title: 'SEO Services: Keyword Research, Speed & Guest Posting | inzane.marketing',
+        desc: 'Technical SEO, buyer-intent keyword research, Core Web Vitals speed optimization, and authority guest posting to grow organic Google rankings.',
+        keywords:
+          'technical seo keyword research and guest posting, core web vitals speed optimization service, white hat guest posting and seo agency, buyer intent seo services',
+        label: 'SEO',
       },
       '/portfolio': {
-        title: 'Portfolio & Case Studies | inzane.marketing',
-        desc: 'Real client results across web development, Meta & Google Ads, GoHighLevel automation, and creative production.',
+        title: 'Client Portfolio & Case Studies | inzane.marketing',
+        desc: 'See real client results across custom web development, Paid Ads Marketing, GoHighLevel automation, and creative production.',
+        keywords:
+          'performance marketing case studies, meta ads and shopify roas results, gohighlevel crm case studies, web development portfolio',
+        label: 'Portfolio',
       },
       '/about-us': {
-        title: 'About Us | inzane.marketing',
-        desc: 'Meet the builders, media buyers, GoHighLevel architects, and creative designers behind inzane.marketing.',
+        title: 'About Us | Full-Stack Growth Agency | inzane.marketing',
+        desc: 'Learn how inzane.marketing unites web developers, media buyers, GoHighLevel specialists, and designers under one accountable roof.',
+        keywords:
+          'about inzane marketing, in house web development and paid ads agency, lahore digital marketing agency global clients',
+        label: 'About Us',
       },
       '/our-team': {
-        title: 'Our Team | inzane.marketing',
-        desc: 'Meet Zain Bin Abid, Talha, Abdullah Abid, Abdul Basit, and Noman, the five specialists behind inzane.marketing.',
+        title: 'Our Team | Meet Our Specialists | inzane.marketing',
+        desc: 'Meet Zain Bin Abid, Talha, Abdullah Abid, Abdul Basit, and Noman: our in-house team for paid ads, WordPress, Shopify, SEO, GoHighLevel, custom web dev, and design.',
+        keywords:
+          'inzane marketing team, paid ads strategist zain bin abid, wordpress shopify seo specialist talha, gohighlevel expert abdullah abid, custom web developer abdul basit, video editor noman',
+        label: 'Our Team',
       },
       '/contact': {
-        title: 'Contact Us | inzane.marketing',
-        desc: 'Start a conversation with inzane.marketing. Reach us by phone, WhatsApp, email, or submit your project brief.',
+        title: 'Contact Us | Book a Strategy Call | inzane.marketing',
+        desc: 'Get in touch with inzane.marketing via WhatsApp (+92 306 778 8910), email, or our project brief form for web, ads, CRM, SEO, or creative work.',
+        keywords:
+          'contact inzane marketing, book digital marketing strategy call, hire gohighlevel and paid ads agency, hire custom wordpress shopify developer',
+        label: 'Contact Us',
       },
       '/privacy-policy': {
         title: 'Privacy Policy | inzane.marketing',
-        desc: 'Read how inzane.marketing collects, uses, and protects your personal and project information.',
+        desc: 'Read how inzane.marketing collects, uses, stores, and protects your personal and project information.',
+        keywords: 'inzane marketing privacy policy, client data protection',
+        label: 'Privacy Policy',
       },
       '/terms-and-conditions': {
         title: 'Terms & Conditions | inzane.marketing',
-        desc: 'Review the Terms & Conditions for using inzane.marketing and partnering with our agency.',
+        desc: 'Review the Terms & Conditions for using inzane.marketing and partnering with our digital growth agency.',
+        keywords: 'inzane marketing terms and conditions, agency service terms',
+        label: 'Terms & Conditions',
       },
       '/roi-calculator': {
-        title: 'ROI Calculator | inzane.marketing',
-        desc: 'Estimate your monthly leads, orders, ROAS, and revenue growth from paid ads, web CRO, and GoHighLevel automation.',
+        title: 'Free Marketing & Paid Ads ROI Calculator | inzane.marketing',
+        desc: 'Estimate your monthly leads, orders, ROAS, and net revenue lift from Paid Ads, Web CRO, and GoHighLevel CRM automation.',
+        keywords:
+          'free paid ads roi and roas calculator, marketing funnel conversion rate calculator, meta and google ads roas estimator, lead generation roi calculator',
+        label: 'ROI Calculator',
       },
     };
 
-    const meta = matchedService
-      ? {
-          title: `${matchedService.title} | inzane.marketing`,
-          desc: matchedService.description,
-        }
-      : seoMap[currentPath] ?? seoMap['/'];
+    const meta =
+      seoMap[currentPath] ??
+      (matchedService
+        ? {
+            title: `${matchedService.title} | inzane.marketing`,
+            desc: matchedService.description,
+            keywords: matchedService.tags.join(', '),
+            label: matchedService.shortTitle,
+          }
+        : seoMap['/']);
 
     const pageUrl = `https://inzane.marketing${currentPath === '/' ? '/' : currentPath}`;
     document.title = meta.title;
@@ -183,12 +279,110 @@ export function App() {
     };
 
     setMeta('meta[name="description"]', 'content', meta.desc);
+    setMeta('meta[name="keywords"]', 'content', meta.keywords);
     setMeta('link[rel="canonical"]', 'href', pageUrl);
     setMeta('meta[property="og:title"]', 'content', meta.title);
     setMeta('meta[property="og:description"]', 'content', meta.desc);
     setMeta('meta[property="og:url"]', 'content', pageUrl);
     setMeta('meta[name="twitter:title"]', 'content', meta.title);
     setMeta('meta[name="twitter:description"]', 'content', meta.desc);
+
+    // Update dynamic route JSON-LD schema
+    const graph: Record<string, unknown>[] = [];
+
+    if (currentPath !== '/') {
+      const crumbs: Array<{ '@type': string; position: number; name: string; item: string }> = [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://inzane.marketing/' },
+      ];
+      if (matchedService) {
+        crumbs.push({
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Services',
+          item: 'https://inzane.marketing/services',
+        });
+        crumbs.push({
+          '@type': 'ListItem',
+          position: 3,
+          name: matchedService.shortTitle,
+          item: pageUrl,
+        });
+      } else if (currentPath === '/our-team') {
+        crumbs.push({
+          '@type': 'ListItem',
+          position: 2,
+          name: 'About Us',
+          item: 'https://inzane.marketing/about-us',
+        });
+        crumbs.push({
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Our Team',
+          item: pageUrl,
+        });
+      } else if (meta.label) {
+        crumbs.push({
+          '@type': 'ListItem',
+          position: 2,
+          name: meta.label,
+          item: pageUrl,
+        });
+      }
+      graph.push({
+        '@type': 'BreadcrumbList',
+        itemListElement: crumbs,
+      });
+    }
+
+    if (currentPath === '/') {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      });
+    } else if (matchedService) {
+      graph.push({
+        '@type': 'Service',
+        name: matchedService.title,
+        description: meta.desc,
+        url: pageUrl,
+        provider: {
+          '@id': 'https://inzane.marketing/#organization',
+        },
+        areaServed: 'Worldwide',
+      });
+    } else if (currentPath === '/roi-calculator') {
+      graph.push({
+        '@type': 'SoftwareApplication',
+        name: 'inzane.marketing ROI Calculator',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        url: pageUrl,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      });
+    }
+
+    let scriptEl = document.getElementById('route-schema') as HTMLScriptElement | null;
+    if (!scriptEl) {
+      scriptEl = document.createElement('script');
+      scriptEl.id = 'route-schema';
+      scriptEl.type = 'application/ld+json';
+      document.head.appendChild(scriptEl);
+    }
+    scriptEl.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    });
   }, [currentPath, matchedService]);
 
   const renderPage = () => {
@@ -285,7 +479,9 @@ export function App() {
         onOpenProposal={() => handleOpenProposal()}
       />
 
-      <main>{renderPage()}</main>
+      <main>
+        <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>{renderPage()}</Suspense>
+      </main>
 
       <Footer onNavigateRoute={navigateRoute} />
 
