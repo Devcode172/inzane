@@ -382,9 +382,16 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-.drawer-row__trigger,
+.drawer-row__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.drawer-row__link,
 .drawer-link {
-  width: 100%;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -397,16 +404,34 @@
   transition: color 0.2s;
 }
 
-.drawer-row__trigger:hover,
+.drawer-row__link:hover,
+.drawer-row__link--active,
 .drawer-link:hover {
   color: var(--color-accent);
 }
 
-.drawer-row__trigger svg {
+.drawer-row__toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-dark);
+  flex-shrink: 0;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.drawer-row__toggle:hover {
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.drawer-row__toggle svg {
   transition: transform 0.25s var(--ease-out);
 }
 
-.drawer-row__trigger svg.rotated {
+.drawer-row__toggle svg.rotated {
   transform: rotate(180deg);
 }
 

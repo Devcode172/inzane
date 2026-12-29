@@ -328,3 +328,30 @@
   color: var(--color-body);
   line-height: 1.62;
 }
+
+@media (max-width: 520px) {
+  .tm-hero-actions .btn-primary,
+  .tm-hero-actions .btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tm-hero-stats {
+    padding: 1.15rem;
+    gap: 0.7rem;
+  }
+
+  .tm-stat-box {
+    padding: 0.95rem 0.85rem;
+  }
+
+  .tm-card {
+    padding: 1.75rem 1.35rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .tm-hero-stats {
+    grid-template-columns: 1fr;
+  }
+}

@@ -334,22 +334,31 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             <div className="drawer-row">
-              <button
-                type="button"
-                className="drawer-row__trigger"
-                onClick={() => toggleGroup('services')}
-              >
-                <span>Services</span>
-                <ChevronDown
-                  size={18}
-                  className={expandedGroup === 'services' ? 'rotated' : ''}
-                />
-              </button>
+              <div className="drawer-row__head">
+                <button
+                  type="button"
+                  className={`drawer-row__link ${
+                    currentPath.startsWith('/services') ? 'drawer-row__link--active' : ''
+                  }`}
+                  onClick={() => handleRouteClick('/services')}
+                >
+                  Services
+                </button>
+                <button
+                  type="button"
+                  className="drawer-row__toggle"
+                  aria-label="Toggle Services submenu"
+                  aria-expanded={expandedGroup === 'services'}
+                  onClick={() => toggleGroup('services')}
+                >
+                  <ChevronDown
+                    size={18}
+                    className={expandedGroup === 'services' ? 'rotated' : ''}
+                  />
+                </button>
+              </div>
               {expandedGroup === 'services' && (
                 <div className="drawer-sublinks">
-                  <button type="button" onClick={() => handleRouteClick('/services')}>
-                    All Services Overview <ArrowUpRight size={14} />
-                  </button>
                   {SERVICES.map((service) => (
                     <button
                       key={service.id}
@@ -372,17 +381,29 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             <div className="drawer-row">
-              <button
-                type="button"
-                className="drawer-row__trigger"
-                onClick={() => toggleGroup('tools')}
-              >
-                <span>Tools</span>
-                <ChevronDown
-                  size={18}
-                  className={expandedGroup === 'tools' ? 'rotated' : ''}
-                />
-              </button>
+              <div className="drawer-row__head">
+                <button
+                  type="button"
+                  className={`drawer-row__link ${
+                    currentPath === '/roi-calculator' ? 'drawer-row__link--active' : ''
+                  }`}
+                  onClick={() => handleRouteClick('/roi-calculator')}
+                >
+                  Tools
+                </button>
+                <button
+                  type="button"
+                  className="drawer-row__toggle"
+                  aria-label="Toggle Tools submenu"
+                  aria-expanded={expandedGroup === 'tools'}
+                  onClick={() => toggleGroup('tools')}
+                >
+                  <ChevronDown
+                    size={18}
+                    className={expandedGroup === 'tools' ? 'rotated' : ''}
+                  />
+                </button>
+              </div>
               {expandedGroup === 'tools' && (
                 <div className="drawer-sublinks">
                   <button type="button" onClick={() => handleRouteClick('/roi-calculator')}>
@@ -392,17 +413,31 @@ export const Header: React.FC<HeaderProps> = ({
               )}
             </div>
             <div className="drawer-row">
-              <button
-                type="button"
-                className="drawer-row__trigger"
-                onClick={() => toggleGroup('about')}
-              >
-                <span>About Us</span>
-                <ChevronDown
-                  size={18}
-                  className={expandedGroup === 'about' ? 'rotated' : ''}
-                />
-              </button>
+              <div className="drawer-row__head">
+                <button
+                  type="button"
+                  className={`drawer-row__link ${
+                    currentPath === '/about-us' || currentPath === '/our-team'
+                      ? 'drawer-row__link--active'
+                      : ''
+                  }`}
+                  onClick={() => handleRouteClick('/about-us')}
+                >
+                  About Us
+                </button>
+                <button
+                  type="button"
+                  className="drawer-row__toggle"
+                  aria-label="Toggle About Us submenu"
+                  aria-expanded={expandedGroup === 'about'}
+                  onClick={() => toggleGroup('about')}
+                >
+                  <ChevronDown
+                    size={18}
+                    className={expandedGroup === 'about' ? 'rotated' : ''}
+                  />
+                </button>
+              </div>
               {expandedGroup === 'about' && (
                 <div className="drawer-sublinks">
                   <button type="button" onClick={() => handleRouteClick('/our-team')}>

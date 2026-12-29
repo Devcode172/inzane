@@ -135,7 +135,7 @@ export function App() {
       },
       '/services': {
         title: 'Services | inzane.marketing',
-        desc: 'Explore custom web development, Meta Ads, Google Ads, GoHighLevel CRM automation, video editing, and brand design by inzane.marketing.',
+        desc: 'Explore Web Development, Paid Ads Marketing, Email Marketing, GoHighLevel CRM automation, Video Editing, Graphic Design, and SEO by inzane.marketing.',
       },
       '/portfolio': {
         title: 'Portfolio & Case Studies | inzane.marketing',
@@ -147,7 +147,7 @@ export function App() {
       },
       '/our-team': {
         title: 'Our Team | inzane.marketing',
-        desc: 'Meet Zain Bin Abid, Talha, Abdullah Abid, Abdul Basit, and Noman — the specialists behind inzane.marketing.',
+        desc: 'Meet Zain Bin Abid, Talha, Abdullah Abid, Abdul Basit, and Noman, the five specialists behind inzane.marketing.',
       },
       '/contact': {
         title: 'Contact Us | inzane.marketing',
@@ -174,15 +174,21 @@ export function App() {
         }
       : seoMap[currentPath] ?? seoMap['/'];
 
+    const pageUrl = `https://inzane.marketing${currentPath === '/' ? '/' : currentPath}`;
     document.title = meta.title;
-    const descTag = document.querySelector('meta[name="description"]');
-    if (descTag) {
-      descTag.setAttribute('content', meta.desc);
-    }
-    const canonicalTag = document.querySelector('link[rel="canonical"]');
-    if (canonicalTag) {
-      canonicalTag.setAttribute('href', `https://inzane.marketing${currentPath === '/' ? '/' : currentPath}`);
-    }
+
+    const setMeta = (selector: string, attr: string, value: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
+
+    setMeta('meta[name="description"]', 'content', meta.desc);
+    setMeta('link[rel="canonical"]', 'href', pageUrl);
+    setMeta('meta[property="og:title"]', 'content', meta.title);
+    setMeta('meta[property="og:description"]', 'content', meta.desc);
+    setMeta('meta[property="og:url"]', 'content', pageUrl);
+    setMeta('meta[name="twitter:title"]', 'content', meta.title);
+    setMeta('meta[name="twitter:description"]', 'content', meta.desc);
   }, [currentPath, matchedService]);
 
   const renderPage = () => {
