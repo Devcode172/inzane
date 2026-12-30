@@ -68,9 +68,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateRoute }) => {
             </p>
 
             <div className="footer-contact-cards">
-              <a href="mailto:hello@inzane.marketing" className="footer-contact-pill">
+              <a href="mailto:zain@inzane.marketing" className="footer-contact-pill">
                 <Mail size={15} color="#fb2000" />
-                <span>hello@inzane.marketing</span>
+                <span>zain@inzane.marketing</span>
               </a>
               <a href="tel:+923067788910" className="footer-contact-pill">
                 <Phone size={15} color="#fb2000" />

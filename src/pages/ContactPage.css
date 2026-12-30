@@ -358,6 +358,17 @@
   color: var(--color-muted-light);
 }
 
+.cp-form-error {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background-color: rgba(251, 32, 0, 0.08);
+  border: 1px solid rgba(251, 32, 0, 0.25);
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
 .cp-submit-row {
   margin-top: 1.75rem;
   display: flex;

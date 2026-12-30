@@ -18,6 +18,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({ prefillTopic }) => {
     COUNTRY_CODES.find((c) => c.iso === 'PK')!;
   const [website, setWebsite] = useState('');
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -26,9 +27,31 @@ export const LeadForm: React.FC<LeadFormProps> = ({ prefillTopic }) => {
     }
   }, [prefillTopic]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      await fetch('https://formsubmit.co/ajax/zain@inzane.marketing', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim() ? `${selectedCountry.dial} ${phone.trim()}` : 'Not provided',
+          website: website.trim() || 'Not provided',
+          message: message.trim(),
+          _subject: `Strategy Session Request from ${name.trim()} — inzane.marketing`,
+          _replyto: email.trim(),
+          _template: 'table',
+        }),
+      });
+      setSubmitted(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -147,8 +170,12 @@ export const LeadForm: React.FC<LeadFormProps> = ({ prefillTopic }) => {
               />
             </div>
 
-            <button type="submit" className="btn-primary btn-primary--full lead-submit-btn">
-              Send Message
+            <button
+              type="submit"
+              className="btn-primary btn-primary--full lead-submit-btn"
+              disabled={submitting}
+            >
+              {submitting ? 'Sending...' : 'Send Message'}
             </button>
           </form>
         )}

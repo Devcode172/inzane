@@ -12,7 +12,6 @@ import {
   Users,
 } from 'lucide-react';
 import { COUNTRY_CODES } from '../data/countryCodes';
-import { SERVICES } from '../data/agencyData';
 import './Pages.css';
 import './ContactPage.css';
 
@@ -21,20 +20,13 @@ interface ContactPageProps {
   onNavigateRoute: (path: string) => void;
 }
 
-const SERVICE_OPTIONS = SERVICES.map((s) => s.shortTitle);
-
-const TIMELINE_OPTIONS = [
-  'Ready to start this week',
-  'Planning for this month',
-  'Just exploring options',
-];
+const BUSINESS_EMAIL = 'zain@inzane.marketing';
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${BUSINESS_EMAIL}`;
 
 export const ContactPage: React.FC<ContactPageProps> = ({
   prefillTopic,
   onNavigateRoute,
 }) => {
-  const [selectedServices, setSelectedServices] = useState<string[]>([]);
-  const [timeline, setTimeline] = useState<string>('Ready to start this week');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [countryIso, setCountryIso] = useState('PK');
@@ -45,28 +37,56 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     COUNTRY_CODES.find((c) => c.iso === 'PK')!;
   const [website, setWebsite] = useState('');
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     if (!prefillTopic) return;
-    const match = SERVICE_OPTIONS.find((opt) =>
-      prefillTopic.toLowerCase().includes(opt.toLowerCase().split(' ')[0])
-    );
-    if (match) {
-      setSelectedServices((prev) => (prev.includes(match) ? prev : [...prev, match]));
-    }
     setMessage(`I would like to discuss ${prefillTopic} for my business.`);
   }, [prefillTopic]);
 
-  const toggleService = (service: string) => {
-    setSelectedServices((prev) =>
-      prev.includes(service) ? prev.filter((s) => s !== service) : [...prev, service]
-    );
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitError('');
+
+    const fullPhone = phone.trim() ? `${selectedCountry.dial} ${phone.trim()}` : 'Not provided';
+
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: fullPhone,
+          website: website.trim() || 'Not provided',
+          message: message.trim(),
+          _subject: `New Inquiry from ${name.trim()} — inzane.marketing`,
+          _replyto: email.trim(),
+          _template: 'table',
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+      if (!response.ok || (data && data.success === 'false')) {
+        throw new Error(data?.message || 'Unable to send your inquiry right now.');
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? `${err.message} You can also email us directly at ${BUSINESS_EMAIL}.`
+          : `Could not send your message. Please email us directly at ${BUSINESS_EMAIL}.`
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -106,13 +126,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               </div>
             </a>
 
-            <a href="mailto:hello@inzane.marketing" className="cp-channel-card">
+            <a href={`mailto:${BUSINESS_EMAIL}`} className="cp-channel-card">
               <span className="cp-channel-card__icon" aria-hidden="true">
                 <Mail size={19} />
               </span>
               <div>
                 <span className="cp-channel-card__label">Email Us</span>
-                <span className="cp-channel-card__value">hello@inzane.marketing</span>
+                <span className="cp-channel-card__value">{BUSINESS_EMAIL}</span>
               </div>
             </a>
 
@@ -129,7 +149,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         </div>
       </section>
 
-      {/* Numbered Project Brief Form */}
+      {/* Contact Inquiry Form */}
       <section className="cp-form-band">
         <div className="container">
           <div className="cp-brief-wrap">
@@ -138,21 +158,20 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 <CheckCircle2 size={46} color="#10b981" />
                 <h2>Thanks, {name || 'there'}! We Got Your Message.</h2>
                 <p>
-                  Our team has your brief
-                  {selectedServices.length > 0 ? ` for ${selectedServices.join(', ')}` : ''} and
-                  will reply to <strong>{email}</strong> within one business day.
+                  Your inquiry has been sent to <strong>{BUSINESS_EMAIL}</strong>. Our team will
+                  reply to <strong>{email}</strong> within one business day.
                 </p>
                 <button
                   type="button"
                   className="btn-outline"
                   onClick={() => {
                     setSubmitted(false);
+                    setSubmitError('');
                     setName('');
                     setEmail('');
                     setPhone('');
                     setWebsite('');
                     setMessage('');
-                    setSelectedServices([]);
                   }}
                 >
                   Send Another Inquiry
@@ -162,49 +181,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               <form onSubmit={handleSubmit}>
                 <div className="cp-form-section">
                   <div className="cp-section-head">
-                    <span className="cp-section-num">01</span>
-                    <h2>What do you need help with?</h2>
-                  </div>
-
-                  <div>
-                    <span className="cp-field-label">Select one or more services</span>
-                    <div className="cp-chip-group">
-                      {SERVICE_OPTIONS.map((service) => {
-                        const active = selectedServices.includes(service);
-                        return (
-                          <button
-                            key={service}
-                            type="button"
-                            className={`cp-chip ${active ? 'cp-chip--active' : ''}`}
-                            onClick={() => toggleService(service)}
-                          >
-                            {service}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="cp-sub-group">
-                    <span className="cp-field-label">When are you looking to start?</span>
-                    <div className="cp-chip-group">
-                      {TIMELINE_OPTIONS.map((opt) => (
-                        <button
-                          key={opt}
-                          type="button"
-                          className={`cp-chip ${timeline === opt ? 'cp-chip--active' : ''}`}
-                          onClick={() => setTimeline(opt)}
-                        >
-                          {opt}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="cp-form-section">
-                  <div className="cp-section-head">
-                    <span className="cp-section-num">02</span>
                     <h2>Your contact &amp; project details</h2>
                   </div>
 
@@ -215,6 +191,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       </label>
                       <input
                         id="cp-name"
+                        name="name"
                         type="text"
                         required
                         className="cp-input"
@@ -230,6 +207,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       </label>
                       <input
                         id="cp-email"
+                        name="email"
                         type="email"
                         required
                         className="cp-input"
@@ -267,6 +245,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         </div>
                         <input
                           id="cp-phone"
+                          name="phone"
                           type="tel"
                           className="cp-phone-input"
                           placeholder="300 123 4567"
@@ -282,6 +261,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       </label>
                       <input
                         id="cp-website"
+                        name="website"
                         type="text"
                         className="cp-input"
                         placeholder="https://yourcompany.com"
@@ -297,6 +277,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     </label>
                     <textarea
                       id="cp-message"
+                      name="message"
                       rows={4}
                       required
                       className="cp-textarea"
@@ -306,12 +287,22 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     />
                   </div>
 
+                  {submitError && (
+                    <p className="cp-form-error" role="alert">
+                      {submitError}
+                    </p>
+                  )}
+
                   <div className="cp-submit-row">
                     <p className="cp-form-note">
                       Direct reply from our team. No automated spam or sales scripts.
                     </p>
-                    <button type="submit" className="btn-primary cp-submit-btn">
-                      <span>Send Message</span>
+                    <button
+                      type="submit"
+                      className="btn-primary cp-submit-btn"
+                      disabled={submitting}
+                    >
+                      <span>{submitting ? 'Sending...' : 'Send Message'}</span>
                       <ArrowRight size={17} />
                     </button>
                   </div>

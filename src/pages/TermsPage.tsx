@@ -131,7 +131,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigateRoute }) => {
                 <div>
                   <p>
                     <strong>Email:</strong>{' '}
-                    <a href="mailto:hello@inzane.marketing">hello@inzane.marketing</a>
+                    <a href="mailto:zain@inzane.marketing">zain@inzane.marketing</a>
                   </p>
                   <p>
                     <strong>Phone / WhatsApp:</strong>{' '}

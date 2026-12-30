@@ -20,7 +20,6 @@ interface TeamMember {
   role: string;
   bio: string;
   focus: string[];
-  upworkUrl?: string;
 }
 
 const TEAM_MEMBERS: TeamMember[] = [
@@ -29,31 +28,27 @@ const TEAM_MEMBERS: TeamMember[] = [
     role: 'Paid Media & Social Ads Strategist',
     bio: 'Plans and manages paid ad campaigns across Facebook, Instagram, TikTok, and Google Ads with a focus on qualified leads and profitable scaling.',
     focus: ['Facebook & IG Ads', 'TikTok Ads', 'Google Ads'],
-    upworkUrl: 'https://www.upwork.com/freelancers/metabusinesssuiteexpert?mp_source=share',
   },
   {
     name: 'Talha',
     role: 'WordPress, Shopify & SEO Specialist',
     bio: 'Builds fast WordPress sites and Shopify stores, and leads keyword research, speed optimization, and guest posting for steady organic growth.',
     focus: ['WordPress', 'Shopify', 'Technical SEO'],
-    upworkUrl: 'https://www.upwork.com/freelancers/~01595fd30e14352bfa?mp_source=share',
   },
   {
     name: 'Abdullah Abid',
     role: 'GoHighLevel & Email Marketing Specialist',
     bio: 'Builds GoHighLevel pipelines, automated SMS and WhatsApp follow-ups, and Klaviyo email flows so every lead gets converted.',
     focus: ['GoHighLevel', 'Klaviyo', 'CRM Automation'],
-    upworkUrl: 'https://www.upwork.com/freelancers/~01bf88d118f319283c?mp_source=share',
   },
   {
     name: 'Abdul Basit',
     role: 'Custom Web & Application Developer',
     bio: 'Engineers bespoke websites and web applications from scratch across multiple programming languages, built for speed and reliability.',
     focus: ['Custom Code', 'Web Apps', 'API Integrations'],
-    upworkUrl: 'https://www.upwork.com/freelancers/~015c024e39508e9a44',
   },
   {
-    name: 'Noman',
+    name: 'Noman Amir',
     role: 'Video Production & Brand Designer',
     bio: 'Produces performance ad videos, Reels, and UGC edits alongside clean static ad creatives and brand visuals that improve click-through rates.',
     focus: ['Video Editing', 'Ad Creatives', 'Brand Design'],
@@ -182,27 +177,6 @@ export const TeamPage: React.FC<TeamPageProps> = ({
           <div className="tm-grid">
             {TEAM_MEMBERS.map((member) => (
               <article key={member.name} className="tm-card">
-                {member.upworkUrl && (
-                  <a
-                    href={member.upworkUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="tm-card__upwork"
-                    title={`View ${member.name} on Upwork`}
-                    aria-label={`View ${member.name} on Upwork`}
-                  >
-                    <img
-                      src="/upwork-logo.png"
-                      alt={`${member.name} Upwork profile`}
-                      width={34}
-                      height={34}
-                      loading="lazy"
-                      decoding="async"
-                      className="tm-card__upwork-img"
-                    />
-                  </a>
-                )}
-
                 <OrangeManAvatar name={member.name} />
 
                 <div className="tm-card__body">

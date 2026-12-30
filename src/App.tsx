@@ -7,11 +7,8 @@ import { Hero } from './components/Hero';
 import { WhoWeAre } from './components/WhoWeAre';
 import { Testimonials } from './components/Testimonials';
 import { ServicesGrid } from './components/ServicesGrid';
-import { GrowthSystems } from './components/GrowthSystems';
 import { DarkBanner } from './components/DarkBanner';
-import { RecognitionPillars } from './components/RecognitionPillars';
 import { TechMarquee } from './components/TechMarquee';
-import { EngagementModels } from './components/EngagementModels';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { DetailModal } from './components/DetailModal';
@@ -226,9 +223,9 @@ export function App() {
       },
       '/our-team': {
         title: 'Our Team | Meet Our Specialists | inzane.marketing',
-        desc: 'Meet Zain Bin Abid, Talha, Abdullah Abid, Abdul Basit, and Noman: our in-house team for paid ads, WordPress, Shopify, SEO, GoHighLevel, custom web dev, and design.',
+        desc: 'Meet Zain Bin Abid, Talha, Abdullah Abid, Abdul Basit, and Noman Amir: our in-house team for paid ads, WordPress, Shopify, SEO, GoHighLevel, custom web dev, and design.',
         keywords:
-          'inzane marketing team, paid ads strategist zain bin abid, wordpress shopify seo specialist talha, gohighlevel expert abdullah abid, custom web developer abdul basit, video editor noman',
+          'inzane marketing team, paid ads strategist zain bin abid, wordpress shopify seo specialist talha, gohighlevel expert abdullah abid, custom web developer abdul basit, video editor noman amir',
         label: 'Our Team',
       },
       '/contact': {
@@ -456,10 +453,7 @@ export function App() {
               onSelectService={handleSelectService}
               onBookCall={(topic) => handleOpenProposal(topic)}
             />
-            <GrowthSystems onOpenProposal={handleOpenProposal} />
-            <RecognitionPillars />
             <TechMarquee />
-            <EngagementModels onSelectModel={handleOpenProposal} />
             <DarkBanner onOpenProposal={() => handleOpenProposal()} />
             <Testimonials onOpenProposal={() => handleOpenProposal()} />
             <FaqSection onOpenProposal={() => handleOpenProposal()} />

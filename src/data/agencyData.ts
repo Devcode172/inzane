@@ -24,12 +24,17 @@ export interface ServiceItem {
 export interface PortfolioItem {
   id: string;
   client: string;
-  category: 'Web Development' | 'Meta & Google Ads' | 'GoHighLevel' | 'Creative Studio';
+  industry: string;
+  category: 'Web Development' | 'Paid Ads' | 'GoHighLevel' | 'SEO & Email' | 'Creative Studio';
   title: string;
   summary: string;
+  challenge: string;
+  solution: string;
   impact: string;
+  metrics: { value: string; label: string }[];
   tags: string[];
-  variant: 'dark-scarlet' | 'dark-obsidian';
+  visualType: 'shopify' | 'ads' | 'ghl' | 'creative' | 'seo' | 'webapp';
+  year: string;
 }
 
 export interface SystemProduct {
@@ -501,48 +506,130 @@ export const SERVICES: ServiceItem[] = [
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
-    id: 'pf-veloce',
-    client: 'Veloce Apparel',
-    category: 'Meta & Google Ads',
-    title: 'D2C Apparel Storefront & Full-Funnel Paid Scaling',
-    summary:
-      'Rebuilt mobile product landing pages and deployed weekly UGC video ad sprints across Meta & Google Shopping.',
-    impact: '+312% Blended ROAS | -42% CPA',
-    tags: ['Web Development', 'Meta Ads', 'Google Ads', 'Video Editing'],
-    variant: 'dark-scarlet',
-  },
-  {
-    id: 'pf-cloudflow',
-    client: 'CloudFlow Ops',
-    category: 'GoHighLevel',
-    title: 'Automated B2B Lead Qualification & Calendar Engine',
-    summary:
-      'Connected high-intent Google Search ads directly to GoHighLevel SMS/email workflows with sub-90s response.',
-    impact: '4.8x Qualified Pipeline | < 90s Speed-to-Lead',
-    tags: ['GoHighLevel', 'Google Ads', 'Landing Pages'],
-    variant: 'dark-obsidian',
-  },
-  {
-    id: 'pf-apex',
-    client: 'Apex Realty Group',
-    category: 'Creative Studio',
-    title: 'High-Converting Real Estate Video & Lead-Gen Funnels',
-    summary:
-      'Produced modular Reels/TikTok ad creatives paired with instant GoHighLevel WhatsApp qualification.',
-    impact: '-49% Cost Per Lead | 2.4x Show-Up Rate',
-    tags: ['Video Editing', 'Meta Ads', 'GoHighLevel'],
-    variant: 'dark-scarlet',
-  },
-  {
-    id: 'pf-aura',
-    client: 'Aura Botanicals',
+    id: 'pf-kora',
+    client: 'Kora Leather Co.',
+    industry: 'Handcrafted Leather Goods',
     category: 'Web Development',
-    title: 'Brand Identity Refresh & Sub-Second eCommerce Build',
+    title: 'Shopify Store Rebuild & Faster Mobile Checkout',
     summary:
-      'Designed a modern brand system and custom-engineered a conversion-focused storefront with server-side CAPI.',
-    impact: '+240% Conversion Rate | 99 Lighthouse Score',
-    tags: ['Web Development', 'Graphic Design', 'Meta Ads'],
-    variant: 'dark-obsidian',
+      'Kora Leather had strong repeat buyers, but their old theme took over five seconds to load on 4G mobile. We rebuilt the store on Shopify with cleaner product pages, quicker image loading, and a simpler cart drawer.',
+    challenge:
+      'Shoppers were dropping off between the product page and checkout because of slow scripts and cluttered mobile layouts.',
+    solution:
+      'Cleaned up bloated apps, redesigned the product gallery and size/care tabs, and simplified the mobile checkout flow.',
+    impact: '+68% Mobile Conversion Rate',
+    metrics: [
+      { value: '+68%', label: 'Mobile Conv. Rate' },
+      { value: '1.1s', label: 'Page Load Time' },
+    ],
+    tags: ['Shopify', 'Speed Optimization', 'CRO'],
+    visualType: 'shopify',
+    year: '2026',
+  },
+  {
+    id: 'pf-medbridge',
+    client: 'MedBridge Clinics',
+    industry: 'Dental & Medical Care',
+    category: 'Paid Ads',
+    title: 'Local Google Search & Meta Patient Acquisition',
+    summary:
+      'Instead of boosting general clinic posts, we split campaigns by high-intent treatments on Google Search and paired them with short doctor-led trust videos on Facebook and Instagram.',
+    challenge:
+      'Previous campaigns brought in low-intent price shoppers who rarely showed up for booked consultations.',
+    solution:
+      'Built treatment-specific landing pages, filtered out irrelevant search terms weekly, and connected Meta CAPI to track confirmed appointments.',
+    impact: '3.9x Return on Ad Spend',
+    metrics: [
+      { value: '3.9x', label: 'Tracked ROAS' },
+      { value: '-38%', label: 'Cost Per Patient' },
+    ],
+    tags: ['Facebook & IG Ads', 'Google Ads', 'CAPI Tracking'],
+    visualType: 'ads',
+    year: '2026',
+  },
+  {
+    id: 'pf-brightline',
+    client: 'BrightLine Solar',
+    industry: 'Residential Solar Energy',
+    category: 'GoHighLevel',
+    title: 'GoHighLevel Lead Pipeline & Instant WhatsApp Follow-Up',
+    summary:
+      'Homeowners comparing solar quotes rarely wait hours for a callback. We connected BrightLine’s ad forms straight to GoHighLevel with instant WhatsApp and SMS replies plus automatic survey booking.',
+    challenge:
+      'Sales reps were manually calling leads the next morning, by which time homeowners had already spoken with two competitors.',
+    solution:
+      'Set up instant 45-second WhatsApp/SMS qualification, automated reminder sequences, and a clear deal pipeline inside GoHighLevel.',
+    impact: '3.2x More Booked Surveys',
+    metrics: [
+      { value: '3.2x', label: 'Booked Surveys' },
+      { value: '45s', label: 'First Lead Reply' },
+    ],
+    tags: ['GoHighLevel', 'WhatsApp Automation', 'CRM Pipeline'],
+    visualType: 'ghl',
+    year: '2026',
+  },
+  {
+    id: 'pf-peakfit',
+    client: 'PeakFit Nutrition',
+    industry: 'Sports Supplements',
+    category: 'Creative Studio',
+    title: 'Short-Form Ad Video Sprints & Static Creative Pack',
+    summary:
+      'PeakFit’s ad account was hitting creative fatigue every three weeks. Our creative team began delivering fresh 3-second video hooks, UGC edits, and clean comparison graphics on a weekly schedule.',
+    challenge:
+      'Rising CPMs and falling click-through rates were making it expensive to acquire first-time supplement buyers.',
+    solution:
+      'Produced modular Reels and TikTok video variations paired with bold static benefit cards tested weekly across Meta.',
+    impact: '2.1x Higher Ad Click-Through Rate',
+    metrics: [
+      { value: '2.1x', label: 'Ad CTR Lift' },
+      { value: '48h', label: 'Creative Turnaround' },
+    ],
+    tags: ['Video Editing', 'TikTok & Reels', 'Graphic Design'],
+    visualType: 'creative',
+    year: '2026',
+  },
+  {
+    id: 'pf-noor',
+    client: 'Noor Home Furnishings',
+    industry: 'Furniture & Home Decor',
+    category: 'SEO & Email',
+    title: 'WordPress SEO Cleanup, Guest Posting & Klaviyo Flows',
+    summary:
+      'Noor relied heavily on paid ads for every sale. We fixed their WordPress site structure, targeted buyer-intent furniture keywords, earned niche backlinks through guest posting, and launched Klaviyo email flows.',
+    challenge:
+      'Organic traffic had stalled and one-time furniture buyers were rarely coming back for accent pieces.',
+    solution:
+      'Rebuilt category SEO pages, improved Core Web Vitals, published authority guest posts, and automated post-purchase Klaviyo sequences.',
+    impact: '+145% Organic Traffic & Email Revenue',
+    metrics: [
+      { value: '+145%', label: 'Organic Visits' },
+      { value: '28%', label: 'Email Revenue Share' },
+    ],
+    tags: ['WordPress', 'SEO & Guest Posting', 'Klaviyo'],
+    visualType: 'seo',
+    year: '2026',
+  },
+  {
+    id: 'pf-craftroast',
+    client: 'CraftRoast Coffee',
+    industry: 'Specialty Coffee Roastery',
+    category: 'Web Development',
+    title: 'Custom Web Subscription Builder & Brand Refresh',
+    summary:
+      'Off-the-shelf templates made CraftRoast’s grind and delivery frequency choices confusing. We built a custom subscription flow from scratch so coffee drinkers can pick roast, grind, and schedule in three clicks.',
+    challenge:
+      'Visitors loved the coffee in cafes but abandoned the online subscription page because plan selection felt clunky.',
+    solution:
+      'Developed a custom-coded interactive subscription selector with Stripe billing and clean packaging visuals.',
+    impact: '+92% Recurring Subscriptions',
+    metrics: [
+      { value: '+92%', label: 'New Subscribers' },
+      { value: '98', label: 'Lighthouse Speed' },
+    ],
+    tags: ['Custom Code', 'Web App', 'Stripe Billing'],
+    visualType: 'webapp',
+    year: '2026',
   },
 ];
 
@@ -723,39 +810,39 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
 
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
-    id: 'cs-ecom',
-    client: 'Veloce Apparel',
-    industry: 'D2C eCommerce',
-    title: 'Full-Funnel Meta & Google Ads Scaling + High-Speed Storefront',
-    tags: ['Web Development', 'Meta Ads', 'Google Ads', 'Video Editing'],
+    id: 'cs-kora',
+    client: 'Kora Leather Co.',
+    industry: 'D2C Leather Goods',
+    title: 'Shopify Store Rebuild + Mobile Checkout Optimization',
+    tags: ['Shopify', 'Speed Optimization', 'Paid Ads'],
     metrics: [
-      { value: '+312%', label: 'Blended ROAS' },
-      { value: '-42%', label: 'Cost Per Acquisition' },
+      { value: '+68%', label: 'Mobile Conv. Rate' },
+      { value: '1.1s', label: 'Mobile Load Time' },
     ],
     summary:
-      'Rebuilt product landing pages for sub-second load times and launched modular UGC video ad sprints across Meta & Google Shopping.',
+      'Replaced a slow, app-heavy Shopify theme with a clean product page layout and simplified mobile cart drawer.',
     challenge:
-      'High bounce rates on mobile traffic and rising CPMs on Meta were eroding margins despite steady ad spend.',
+      'Shoppers coming from paid social were abandoning product pages due to 5-second mobile load times and cluttered options.',
     solution:
-      'Engineered a conversion-focused storefront, implemented server-side CAPI tracking, and deployed 12 weekly video hook variations.',
+      'Rebuilt the storefront structure, trimmed unused scripts, and streamlined the cart-to-checkout path.',
     variant: 'dark-scarlet',
   },
   {
-    id: 'cs-saas',
-    client: 'CloudFlow Ops',
-    industry: 'B2B Service & SaaS',
-    title: 'Automated GoHighLevel Pipeline & High-Intent Search Capture',
-    tags: ['GoHighLevel', 'Google Ads', 'Landing Pages', 'Graphic Design'],
+    id: 'cs-brightline',
+    client: 'BrightLine Solar',
+    industry: 'Residential Solar Energy',
+    title: 'GoHighLevel Lead Pipeline & Instant WhatsApp Qualification',
+    tags: ['GoHighLevel', 'Paid Ads', 'WhatsApp Automation'],
     metrics: [
-      { value: '4.8x', label: 'Qualified Pipeline' },
-      { value: '< 90s', label: 'Speed-to-Lead Response' },
+      { value: '3.2x', label: 'Booked Surveys' },
+      { value: '45s', label: 'First Lead Reply' },
     ],
     summary:
-      'Connected high-intent Google Search campaigns directly to an automated GoHighLevel SMS/email nurturing and calendar booking engine.',
+      'Wired Meta and Google lead forms directly into GoHighLevel so every homeowner gets an instant WhatsApp message and booking link.',
     challenge:
-      'Leads were waiting hours for manual follow-up, causing a 60% drop-off before discovery calls were ever booked.',
+      'Manual next-day callbacks meant half of incoming solar inquiries had already booked with another installer.',
     solution:
-      'Built custom multi-step qualification funnels with instant automated SMS/WhatsApp triggers and live sales pipeline attribution.',
+      'Built an automated 45-second WhatsApp/SMS follow-up workflow, calendar reminders, and live rep pipeline tracking.',
     variant: 'dark-obsidian',
   },
 ];
