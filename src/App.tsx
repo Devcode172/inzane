@@ -441,7 +441,7 @@ export function App() {
             onOpenProposal={handleOpenProposal}
           />
         );
-      default:
+      case '/':
         return (
           <>
             <Hero
@@ -458,6 +458,46 @@ export function App() {
             <Testimonials onOpenProposal={() => handleOpenProposal()} />
             <FaqSection onOpenProposal={() => handleOpenProposal()} />
           </>
+        );
+      default:
+        return (
+          <section className="section">
+            <div
+              className="container"
+              style={{
+                textAlign: 'center',
+                paddingBlock: 'clamp(4rem, 10vw, 7rem)',
+                maxWidth: '560px',
+              }}
+            >
+              <p
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 'clamp(3rem, 8vw, 5rem)',
+                  fontWeight: 800,
+                  lineHeight: 1,
+                  color: 'var(--color-accent)',
+                }}
+              >
+                404
+              </p>
+              <h1 style={{ marginTop: '0.75rem', fontSize: 'clamp(1.75rem, 3.5vw, 2.35rem)' }}>
+                Page Not Found
+              </h1>
+              <p style={{ marginTop: '0.85rem', color: 'var(--color-body)', lineHeight: 1.65 }}>
+                The page you are looking for does not exist or may have been moved.
+              </p>
+              <div style={{ marginTop: '1.75rem' }}>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={() => navigateRoute('/')}
+                >
+                  Go Home
+                </button>
+              </div>
+            </div>
+          </section>
         );
     }
   };
