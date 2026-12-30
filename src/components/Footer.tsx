@@ -9,11 +9,10 @@ interface FooterProps {
 }
 
 const SOCIAL_LINKS = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com' },
-  { label: 'Instagram', href: 'https://www.instagram.com' },
-  { label: 'Facebook', href: 'https://www.facebook.com' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/145684320/' },
+  { label: 'Instagram', href: 'https://www.instagram.com/inzanemarketing/' },
+  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61598426933739' },
   { label: 'WhatsApp', href: 'https://wa.me/923067788910' },
-  { label: 'X (Twitter)', href: 'https://x.com' },
 ];
 
 export const Footer: React.FC<FooterProps> = ({ onNavigateRoute }) => {

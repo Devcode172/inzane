@@ -21,7 +21,8 @@ interface ContactPageProps {
 }
 
 const BUSINESS_EMAIL = 'zain@inzane.marketing';
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${BUSINESS_EMAIL}`;
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_ACCESS_KEY = 'b775b36b-4e7d-4062-969f-d7c9b6582d01';
 
 export const ContactPage: React.FC<ContactPageProps> = ({
   prefillTopic,
@@ -60,38 +61,37 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     const fullPhone = phone.trim() ? `${selectedCountry.dial} ${phone.trim()}` : 'Not provided';
 
     try {
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New Inquiry from ${name.trim()} — inzane.marketing`,
+          from_name: 'inzane.marketing Contact Form',
+          replyto: trimmedEmail,
           name: name.trim(),
-          email: email.trim(),
+          email: trimmedEmail,
           phone: fullPhone,
           website: website.trim() || 'Not provided',
           message: message.trim(),
-          _subject: `New Inquiry from ${name.trim()} — inzane.marketing`,
-          _replyto: email.trim(),
-          _captcha: 'false',
-          _template: 'table',
         }),
       });
 
       const data = await response.json().catch(() => null);
-      if (!response.ok || (data && data.success === 'false')) {
-        throw new Error('Could not send automatically right now.');
+      if (!response.ok || !data?.success) {
+        throw new Error(data?.message || 'Unable to send your message right now. Please try again.');
       }
 
       setSubmitted(true);
-    } catch {
-      const subject = encodeURIComponent(`New Inquiry from ${name.trim()} — inzane.marketing`);
-      const body = encodeURIComponent(
-        `Name: ${name.trim()}\nEmail: ${email.trim()}\nPhone: ${fullPhone}\nWebsite: ${website.trim() || 'Not provided'}\n\nMessage:\n${message.trim()}`
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send your message right now. Please try again.'
       );
-      window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
-      setSubmitted(true);
     } finally {
       setSubmitting(false);
     }
