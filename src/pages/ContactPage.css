@@ -178,6 +178,11 @@
   margin-bottom: 0.55rem;
 }
 
+.cp-required {
+  color: var(--color-accent);
+  font-weight: 800;
+}
+
 .cp-chip-group {
   display: flex;
   flex-wrap: wrap;

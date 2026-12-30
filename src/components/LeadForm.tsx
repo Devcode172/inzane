@@ -45,6 +45,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({ prefillTopic }) => {
           message: message.trim(),
           _subject: `Strategy Session Request from ${name.trim()} — inzane.marketing`,
           _replyto: email.trim(),
+          _captcha: 'false',
           _template: 'table',
         }),
       });
@@ -103,11 +104,14 @@ export const LeadForm: React.FC<LeadFormProps> = ({ prefillTopic }) => {
             </div>
 
             <div className="form-field">
-              <label htmlFor="lead-email">Email</label>
+              <label htmlFor="lead-email">
+                Email <span style={{ color: '#fb2000' }} aria-hidden="true">*</span>
+              </label>
               <input
                 id="lead-email"
                 type="email"
                 required
+                aria-required="true"
                 placeholder="you@company.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}

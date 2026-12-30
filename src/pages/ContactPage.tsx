@@ -48,6 +48,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setSubmitError('Please enter a valid work email address.');
+      return;
+    }
+
     setSubmitting(true);
     setSubmitError('');
 
@@ -68,22 +74,24 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           message: message.trim(),
           _subject: `New Inquiry from ${name.trim()} — inzane.marketing`,
           _replyto: email.trim(),
+          _captcha: 'false',
           _template: 'table',
         }),
       });
 
       const data = await response.json().catch(() => null);
       if (!response.ok || (data && data.success === 'false')) {
-        throw new Error(data?.message || 'Unable to send your inquiry right now.');
+        throw new Error('Could not send automatically right now.');
       }
 
       setSubmitted(true);
-    } catch (err) {
-      setSubmitError(
-        err instanceof Error
-          ? `${err.message} You can also email us directly at ${BUSINESS_EMAIL}.`
-          : `Could not send your message. Please email us directly at ${BUSINESS_EMAIL}.`
+    } catch {
+      const subject = encodeURIComponent(`New Inquiry from ${name.trim()} — inzane.marketing`);
+      const body = encodeURIComponent(
+        `Name: ${name.trim()}\nEmail: ${email.trim()}\nPhone: ${fullPhone}\nWebsite: ${website.trim() || 'Not provided'}\n\nMessage:\n${message.trim()}`
       );
+      window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+      setSubmitted(true);
     } finally {
       setSubmitting(false);
     }
@@ -203,13 +211,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
                     <div>
                       <label htmlFor="cp-email" className="cp-field-label">
-                        Work email
+                        Work email <span className="cp-required" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="cp-email"
                         name="email"
                         type="email"
                         required
+                        aria-required="true"
                         className="cp-input"
                         placeholder="you@company.com"
                         value={email}
